@@ -383,6 +383,17 @@
   }
 
   // ---------- a logbook, as a story beside the map ----------
+  // Route beta: a box at the top of a logbook with notes for people who want to do the route. Empty fields are left out.
+  var BETA_ROWS = [['route', 'Route'], ['notes', 'Difficulty'], ['access', 'Getting there'], ['season', 'Season and conditions'], ['gear', 'Gear'], ['tips', 'Good to know']];
+  function betaBlock(l) {
+    var b = (window.WM_BETA || {})[l.id];
+    if (!b) return '';
+    var grades = (b.sac ? '<div><dt>SAC grade</dt><dd>' + esc(b.sac) + '</dd></div>' : '') + (b.felt ? '<div><dt>How it felt</dt><dd>' + esc(b.felt) + '</dd></div>' : '');
+    var rows = BETA_ROWS.map(function (r) { return b[r[0]] ? '<div><dt>' + r[1] + '</dt><dd>' + esc(b[r[0]]) + '</dd></div>' : ''; }).join('');
+    if (!grades && !rows) return '';
+    return '<aside class="beta" aria-labelledby="beta-h"><h2 id="beta-h">Route beta</h2>' +
+      (grades ? '<dl class="beta-grades">' + grades + '</dl>' : '') + (rows ? '<dl class="beta-rows">' + rows + '</dl>' : '') + '</aside>';
+  }
   function openLog(id, instant) {
     var l = BY_ID[id];
     if (!l) return;
@@ -432,6 +443,7 @@
       '<div class="sheet"><p class="kicker">Logbook ' + l.no + '</p><h1>' + esc(l.title) + '</h1><p class="lede">' + esc(l.sub) + '</p>' +
       (facts.length ? '<p class="facts">' + facts.join('') + '</p>' : '') +
       (stats ? '<dl class="stats">' + stats + '</dl>' : '') +
+      betaBlock(l) +
       (l.track ? '<p class="howto">Scroll to walk the route. The hiker on the map keeps pace with the story, and the light and weather on the mountains follow the day' + (l.window ? '' : ', at estimated times') + '.</p>' +
         '<div class="actions"><button type="button" class="btn" id="fly-go"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg>Fly the route</button></div>' : '') + '</div>' +
       '<div class="story' + (l.track ? '' : ' is-plain') + '" id="story">' + rows + '</div>' +

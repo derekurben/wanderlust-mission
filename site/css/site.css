@@ -314,6 +314,18 @@ body.is-night #clock-watch { color: #F2F4F6; }
 .panel.is-story .lede { font-size: 19px; max-width: 44ch; }
 .panel.is-story .hero img { aspect-ratio: 16 / 9; }
 .panel.is-story .stats { justify-content: flex-start; gap: 8px 44px; }
+/* Route beta: notes for people who want to do the route themselves */
+.beta { margin-top: 22px; background: var(--snow); border-radius: 4px; padding: 16px 18px 18px; }
+.beta h2 { font-stretch: 70%; font-weight: 800; font-size: 22px; line-height: 1.1; }
+.beta-grades { display: flex; flex-wrap: wrap; gap: 8px 36px; margin: 12px 0 0; }
+.beta-grades dt, .beta-rows dt { color: var(--granite); font-size: 13.5px; }
+.beta-grades dd { font-stretch: 75%; font-weight: 800; font-size: 26px; line-height: 1.15; }
+.beta-rows { margin: 14px 0 0; display: grid; gap: 10px; }
+.beta-grades + .beta-rows { border-top: 1px solid var(--line); padding-top: 14px; }
+.beta-rows div { display: grid; grid-template-columns: 150px 1fr; gap: 2px 14px; }
+.beta-rows dd { white-space: pre-line; }
+.panel:not(.is-story) .beta-rows div { grid-template-columns: 1fr; }
+@media (max-width: 900px) { .beta-rows div { grid-template-columns: 1fr; } }
 .howto { margin-top: 18px; font-size: 13.5px; color: var(--granite); padding-left: 14px; border-left: 3px solid var(--red); }
 
 .story { position: relative; padding: 26px 44px 20px 0; }
