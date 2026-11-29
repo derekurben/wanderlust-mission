@@ -79,3 +79,8 @@ Snow line and fog top are estimated from the model points (see `level()` and `is
 ## Hut details
 
 `source/hut_info_raw.tsv` holds beds, winter room, website and booking link (OpenStreetMap) and the nearest public transport stop (transport.opendata.ch, height from swisstopo) for every hut, gathered 27 Nov 2026. `python3 tools/make_hutinfo.py` turns it into `site/js/hutinfo.js`. A white dot on the map opens the card; each logbook's hut section shows the same facts. The stop is the closest by straight line, which is not always the usual approach.
+
+## Route beta
+
+Each logbook can open with a "Route beta" box: the route taken, the SAC grade, how it felt, and notes for anyone who wants to do it.
+Derek fills in `source/route_beta.xlsx`; `python3 tools/make_beta.py` turns it into `site/js/beta.js`. A logbook with an empty row shows no box.
