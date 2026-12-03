@@ -558,6 +558,18 @@ body.replaying .meter, body.replaying .replay-btn { left: 16px; }
 body.replaying .mapctl { display: none; }
 
 .huts.is-facts li span { white-space: normal; text-align: right; }
+/* a hut's scores from the rankings page, under its details in a logbook */
+.scores { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 14px; }
+.scores caption { text-align: left; font-weight: 700; font-size: 15px; padding-bottom: 6px; border-bottom: 3px solid var(--ink); }
+.scores th { text-align: left; font-weight: 400; padding: 9px 0; }
+.scores td { text-align: right; padding: 9px 0; font-variant-numeric: tabular-nums; font-weight: 700; }
+.scores td.is-none { font-weight: 400; color: var(--scree); }
+.scores tr { border-bottom: 1px solid var(--line); }
+.scores tfoot tr { border-bottom: 0; }
+.scores tfoot th { font-weight: 700; }
+.scores tfoot td { font-stretch: 75%; font-weight: 800; font-size: 20px; color: var(--red); }
+.scores-more { margin-top: 4px; }
+
 
 /* ---------- menu button (phones) ---------- */
 .bar-menu { display: none; border: 0; background: none; padding: 9px 10px; font-weight: 700; font-size: 14px; border-radius: 3px; }

@@ -444,7 +444,7 @@
         }).join('') + '</ul>' +
         l.huts.map(function (h) {
           var m = null; HUTS.forEach(function (x) { if (x.log === l.id && hav(x.at, h.at) < 250) m = x; });
-          return m ? '<div class="hut-more">' + (l.huts.length > 1 ? '<h3>' + esc(m.n) + '</h3>' : '') + '<p class="note">' + esc(m.p) + ', ' + (CANTONS[m.c] || m.c) + '</p>' + hutFacts(m) + '</div>' : '';
+          return m ? '<div class="hut-more">' + (l.huts.length > 1 ? '<h3>' + esc(m.n) + '</h3>' : '') + '<p class="note">' + esc(m.p) + ', ' + (CANTONS[m.c] || m.c) + '</p>' + hutFacts(m, hutScores(m, h)) + '</div>' : '';
         }).join('') +
         (l.track ? '<div class="actions" style="margin-top:14px">' + l.huts.map(function (h, k) {
           return '<button type="button" class="btn is-quiet" data-pano="' + k + '">Look around from ' + esc(h.label ? 'the high point' : h.name) + '</button>';
@@ -1260,7 +1260,24 @@
   // ---------- hut details: every hut on the list, visited or not ----------
   var HUTINFO = window.WM_HUTINFO || {};
   var CANTONS = { VS: 'Valais', GR: 'Graubünden', BE: 'Bern', UR: 'Uri', TI: 'Ticino', GL: 'Glarus', SG: 'St. Gallen', OW: 'Obwalden', SZ: 'Schwyz', VD: 'Vaud', AI: 'Appenzell Innerrhoden' };
-  function hutFacts(h) {
+  // Derek's scores for one hut, from the rankings page (js/rankings.js). Nothing if the hut is not rated yet.
+  function hutScores(m, h) {
+    var R = window.WM_RANKINGS || {}, r = (R.huts || {})[m.n] || (R.huts || {})[h.name];
+    if (!r) return '';
+    var sum = 0, n = 0, rows = '';
+    (R.categories || []).forEach(function (c) {
+      var v = r[c.id];
+      if (v == null) return;
+      if (v === 'none') { rows += '<tr><th scope="row">' + esc(c.label) + '</th><td class="is-none">n/a</td></tr>'; return; }
+      sum += v; n++;
+      rows += '<tr><th scope="row">' + esc(c.label) + '</th><td>' + fmt(v, v % 1 ? 1 : 0) + '</td></tr>';
+    });
+    if (!n) return '';
+    return '<table class="scores"><caption>My ratings, out of ' + R.scale + '</caption><tbody>' + rows + '</tbody>' +
+      '<tfoot><tr><th scope="row">Overall</th><td>' + fmt(sum / n, 1) + '</td></tr></tfoot></table>' +
+      '<p class="note scores-more"><a href="#rankings">See how every hut ranks</a></p>';
+  }
+  function hutFacts(h, extra) {
     var f = HUTINFO[h.n] || {}, rows = '', links = '';
     if (f.beds) rows += '<li><b>Beds</b><span>' + fmt(f.beds) + (f.winter ? ', winter room ' + fmt(f.winter) : '') + '</span></li>';
     else if (f.winter) rows += '<li><b>Winter room</b><span>' + fmt(f.winter) + ' beds</span></li>';
@@ -1270,7 +1287,7 @@
     if (f.web) links += '<a class="btn is-quiet" href="' + esc(f.web) + '" target="_blank" rel="noopener">Hut website</a>';
     if (f.book) links += '<a class="btn is-quiet" href="' + esc(f.book) + '" target="_blank" rel="noopener">Book a bed</a>';
     links += '<a class="btn is-quiet" href="https://map.geo.admin.ch/?swisssearch=' + h.at[1] + ',' + h.at[0] + '" target="_blank" rel="noopener">swisstopo map</a>';
-    return (rows ? '<ul class="huts is-facts">' + rows + '</ul>' : '') + '<div class="actions hut-links">' + links + '</div>';
+    return (rows ? '<ul class="huts is-facts">' + rows + '</ul>' : '') + '<div class="actions hut-links">' + links + '</div>' + (extra || '');
   }
   function openHutCard(i) {
     var h = HUTS[i];
