@@ -433,7 +433,10 @@
       (facts.length ? '<p class="facts">' + facts.join('') + '</p>' : '') +
       (stats ? '<dl class="stats">' + stats + '</dl>' : '') +
       (l.track ? '<p class="howto">Scroll to walk the route. The hiker on the map keeps pace with the story, and the light and weather on the mountains follow the day' + (l.window ? '' : ', at estimated times') + '.</p>' +
-        '<div class="actions"><button type="button" class="btn" id="fly-go"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg>Fly the route</button></div>' : '') + '</div>' +
+        '<div class="actions"><button type="button" class="btn" id="fly-go"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg>Fly the route</button>' +
+        l.huts.map(function (h, k) {
+          return '<button type="button" class="btn is-quiet" data-pano="' + k + '">Look around from ' + esc(h.label ? 'the high point' : h.name) + '</button>';
+        }).join('') + '</div>' : '') + '</div>' +
       '<div class="story' + (l.track ? '' : ' is-plain') + '" id="story">' + rows + '</div>' +
       '<div class="sheet after" id="after">' +
       watchBlock(l) +
@@ -446,9 +449,7 @@
           var m = null; HUTS.forEach(function (x) { if (x.log === l.id && hav(x.at, h.at) < 250) m = x; });
           return m ? '<div class="hut-more">' + (l.huts.length > 1 ? '<h3>' + esc(m.n) + '</h3>' : '') + '<p class="note">' + esc(m.p) + ', ' + (CANTONS[m.c] || m.c) + '</p>' + hutFacts(m, hutScores(m, h)) + '</div>' : '';
         }).join('') +
-        (l.track ? '<div class="actions" style="margin-top:14px">' + l.huts.map(function (h, k) {
-          return '<button type="button" class="btn is-quiet" data-pano="' + k + '">Look around from ' + esc(h.label ? 'the high point' : h.name) + '</button>';
-        }).join('') + '</div>' : '') + '<p class="note" style="margin-top:12px">' + (sac ? sac + ' of the 153 counted here.' : 'This one does not count toward the 153.') + '</p></section>' : '') +
+        '<p class="note" style="margin-top:12px">' + (sac ? sac + ' of the 153 counted here.' : 'This one does not count toward the 153.') + '</p></section>' : '') +
       (l.weather.length ? '<section class="block"><p class="note">Weather is ERA5 reanalysis from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, adjusted to the hut’s height. It is a model of the day, not a reading from a station at the hut. On the map, the sun stands where it really stood for that date, place and time. Cloud, rain, snow and wind are drawn from the same hourly record' + (l.window ? ', timed by my watch recording.' : ', at times estimated from the length of the walk.') +
         (l.eleSrc === 'dem' ? ' This route was saved without heights, so the elevations come from the terrain model.' : '') + '</p></section>' : '') +
       nextPrev(l) + '</div>';
