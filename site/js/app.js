@@ -227,6 +227,7 @@
       map.addLayer({ id: 'route-hit', type: 'line', source: 'routes', paint: { 'line-color': '#000', 'line-opacity': 0, 'line-width': 18 } });
       WMSky.addLayers(map, 'route-case'); // sun shading and colour wash sit on the terrain, under the routes
       addGhosts();
+      addLinks();
       map.addSource('effort', { type: 'geojson', lineMetrics: true, data: { type: 'FeatureCollection', features: [] } });
       map.addLayer({ id: 'effort', type: 'line', source: 'effort', layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
         paint: { 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 3.5, 14, 7.5], 'line-gradient': ['interpolate', ['linear'], ['line-progress'], 0, '#B0125A', 1, '#B0125A'] } });
@@ -354,6 +355,7 @@
       map.setLayoutProperty('effort', 'visibility', 'none');
       WMSky.reset(map);
       map.setPaintProperty('ghost', 'circle-opacity', 0.92); map.setPaintProperty('ghost', 'circle-stroke-opacity', 0.9);
+      linksShow(true);
     }
   }
   function openPanel(html, wide) {
@@ -485,6 +487,7 @@
         frame(l, instant);
         setShots(l); setPeaks(l); setEffort(l);
         map.setPaintProperty('ghost', 'circle-opacity', 0.3); map.setPaintProperty('ghost', 'circle-stroke-opacity', 0.3);
+        linksShow(false);
         onStoryScroll();
         skyUpdate(true);
         story.raf = requestAnimationFrame(tick);
@@ -1225,6 +1228,7 @@
       '<section class="block"><h2>Reading the map</h2>' +
       '<p>The Live button on the map draws the present conditions over the whole country: the snow line, fog in the valleys, cloud and thunderstorms, from the MeteoSwiss forecast model, with the sun where it is right now. Its Satellite switch shows the latest Meteosat picture instead.</p>' +
       '<p>Select any white dot for that hut’s details: height, beds, the nearest public transport stop, and links to its website and booking page. Hut details come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>' +
+      '<p>Zoom in towards any hut and dashed lines appear: the way on foot to its one or two nearest huts, where that fits in a day. Dark dashes are hiking and mountain paths; blue dashes are alpine routes, graded T4 or harder, as on Swiss trail signs. Each carries its walking time and hardest grade. The routes are worked out from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> trail data by <a href="https://brouter.de" target="_blank" rel="noopener">BRouter</a>; they are suggestions, not checked on the ground.</p>' +
       '<p>Red lines are routes I recorded on my watch. Each numbered pin is a hut and opens its logbook. A white pin marks a hut that is not on the SAC list, and the small white dots are the SAC huts still to come. Inside a logbook, scroll the story and the hiker walks the route beside it, in the light and weather of that day. The Light button switches that off.</p>' +
       '<p>Drag to pan, scroll to zoom, and hold the right mouse button or use two fingers to tilt and turn. Maps are from swisstopo. Terrain is from Mapterhorn.</p></section></div>', false);
     afterSidePanel();
@@ -1258,6 +1262,72 @@
       if ($('hutcard').hidden) return;
       if (!map.queryRenderedFeatures(e.point, { layers: ['ghost-hit'] }).length) closeHutCard();
     });
+  }
+
+  // ---------- hut-to-hut links: ways on foot between neighbouring huts, appearing as the map zooms in ----------
+  // Data: js/links.js, built by tools/make_links.py. Each hut has its one or two quickest links that fit in a day.
+  var LINKS = (window.WM_LINKS || {}).links || [], LINK_Z = 10.2, linkMarks = null;
+  var GRADES = ['', 'T1 hiking', 'T2 mountain hiking', 'T3 demanding mountain hiking', 'T4 alpine hiking', 'T5 demanding alpine hiking', 'T6 difficult alpine hiking'];
+  function unline(str) { // polyline, 5 decimals
+    var out = [], i = 0, lat = 0, lon = 0, b, shift, r;
+    while (i < str.length) {
+      shift = r = 0; do { b = str.charCodeAt(i++) - 63; r |= (b & 31) << shift; shift += 5; } while (b >= 32); lat += r & 1 ? ~(r >> 1) : r >> 1;
+      shift = r = 0; do { b = str.charCodeAt(i++) - 63; r |= (b & 31) << shift; shift += 5; } while (b >= 32); lon += r & 1 ? ~(r >> 1) : r >> 1;
+      out.push([lon / 1e5, lat / 1e5]);
+    }
+    return out;
+  }
+  var hours = function (h) { var m = Math.round(h * 12) * 5; return Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + ('0' + m % 60).slice(-2) : ''); };
+  function linkWords(k) {
+    var L = LINKS[k], a = HUTS[L.a], b = HUTS[L.b];
+    return '<b>' + esc(a.n) + ' to ' + esc(b.n) + '</b><br>About ' + hours(L.h) + ' on foot, ' + fmt(L.km, 1) + ' km<br>' +
+      fmt(L.up) + ' m up, ' + fmt(L.down) + ' m down' + (L.t ? '<br>Up to ' + GRADES[L.t] : '<br>Not graded on the map data');
+  }
+  function addLinks() {
+    if (!LINKS.length) return;
+    var feats = LINKS.map(function (L, k) { L.pts = unline(L.line); return { type: 'Feature', properties: { k: k, t: L.t }, geometry: { type: 'LineString', coordinates: L.pts } }; });
+    map.addSource('links', { type: 'geojson', data: { type: 'FeatureCollection', features: feats },
+      attribution: 'Hut links © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' });
+    var fade = ['interpolate', ['linear'], ['zoom'], LINK_Z - 0.6, 0, LINK_Z + 0.4, 1];
+    var width = ['interpolate', ['linear'], ['zoom'], 10, 2.2, 14, 4.2];
+    // dark dashes for hiking and mountain paths (T1 to T3), blue for alpine routes (T4 and up), as on Swiss trail signs.
+    // Not red: red is for the routes I walked.
+    map.addLayer({ id: 'links-case', type: 'line', source: 'links', minzoom: LINK_Z - 0.6, layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: { 'line-color': '#FFFFFF', 'line-opacity': fade, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 4.6, 14, 7.6] } }, 'ghost');
+    map.addLayer({ id: 'links', type: 'line', source: 'links', minzoom: LINK_Z - 0.6, layout: { 'line-join': 'round' },
+      paint: { 'line-opacity': fade, 'line-width': width, 'line-dasharray': [2.2, 1.6],
+        'line-color': ['match', ['get', 't'], 4, '#1F5FB4', 5, '#1F5FB4', 6, '#1F5FB4', '#1B242C'] } }, 'ghost');
+    map.addLayer({ id: 'links-hit', type: 'line', source: 'links', minzoom: LINK_Z, paint: { 'line-color': '#000', 'line-opacity': 0, 'line-width': 18 } }, 'ghost');
+    map.on('mousemove', 'links-hit', function (e) {
+      if (!e.features.length || story) return;
+      map.getCanvas().style.cursor = 'pointer';
+      showTip(linkWords(e.features[0].properties.k), e.originalEvent.clientX, e.originalEvent.clientY - 6);
+    });
+    map.on('mouseleave', 'links-hit', function () { map.getCanvas().style.cursor = ''; hideTip(); });
+    map.on('click', 'links-hit', function (e) { // a tap shows the same words on a phone
+      if (!e.features.length || story) return;
+      showTip(linkWords(e.features[0].properties.k), e.originalEvent.clientX, e.originalEvent.clientY - 6);
+    });
+    map.on('movestart', hideTip);
+    map.on('zoom', linkChips); linkChips();
+  }
+  // the walking time, written at the middle of each link once the map is close enough
+  function linkChips() {
+    var on = !story && map.getZoom() >= LINK_Z + 0.5;
+    if (on && !linkMarks) {
+      linkMarks = LINKS.map(function (L, k) {
+        var d = [0], i, half, j = 1, node = el('div', 'linkchip' + (L.t >= 4 ? ' is-alpine' : ''), hours(L.h) + (L.t ? '<small>T' + L.t + '</small>' : ''));
+        for (i = 1; i < L.pts.length; i++) d.push(d[i - 1] + hav(L.pts[i - 1], L.pts[i]));
+        half = d[d.length - 1] / 2; while (j < d.length - 1 && d[j] < half) j++;
+        return new maplibregl.Marker({ element: node, anchor: 'center' }).setLngLat(L.pts[j]).addTo(map);
+      });
+    }
+    $('map').classList.toggle('links-on', on);
+  }
+  function linksShow(on) {
+    if (!mapReady || !map.getLayer('links')) return;
+    ['links-case', 'links', 'links-hit'].forEach(function (id) { map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); });
+    linkChips();
   }
 
   // ---------- hut details: every hut on the list, visited or not ----------

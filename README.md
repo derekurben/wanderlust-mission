@@ -84,3 +84,9 @@ Snow line and fog top are estimated from the model points (see `level()` and `is
 
 The Rankings page has a second table below the ratings, "Effort to reach" (`#effort` scrolls to it), worked out in `site/js/pages.js` from the watch data and the baked weather.
 One row per SAC hut reached with the watch running; six measures (time, climb, pace, heart rate, hut height, weather at arrival) each scaled 0 to 10 across the table and averaged into a score out of 100.
+
+## Hut-to-hut links
+
+Zoomed in on the main map, dashed lines show the way on foot between neighbouring huts (`site/js/links.js`, drawn by `addLinks` in `site/js/app.js`).
+`tools/make_links.py` builds them: for each hut it routes to its 4 nearest huts within 11 km using BRouter (OpenStreetMap trail data), keeps routes up to 8 hours' walking, and leaves each hut its 2 quickest.
+The script runs as the GitHub Action `hut-links.yml` on the `hut-links` branch, because the router is not reachable from Claude's workspace; results are cached in `source/hut_links_cache.json`.
