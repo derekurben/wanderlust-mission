@@ -607,6 +607,14 @@ body.replaying .mapctl { display: none; }
 .rk-c.rk-o { border-left: 2px solid var(--ink); }
 .rk-c.rk-o b { color: var(--red-deep); }
 .rk-key { margin-top: 40px; max-width: 900px; }
+.rk-key p { margin-top: 12px; max-width: 78ch; color: var(--granite); font-size: 14.5px; }
+/* the switch between the two tables on the rankings page */
+.rk-tabs { display: inline-flex; border: 2px solid var(--ink); border-radius: 3px; margin-bottom: 22px; }
+.rk-tabs button { border: 0; background: var(--paper); padding: 8px 16px; font-weight: 700; font-size: 14px; }
+.rk-tabs button + button { border-left: 2px solid var(--ink); }
+.rk-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.rk-eff .rk-c small { display: block; margin-top: 3px; font-size: 12px; color: var(--granite); white-space: nowrap; }
+
 .rk-key h2 { font-stretch: 70%; font-weight: 800; font-size: 22px; }
 .rk-key dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px 24px; margin-top: 12px; }
 .rk-key dt { font-weight: 700; }

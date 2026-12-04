@@ -170,10 +170,10 @@
   function openPage(name) {
     A.closeGallery(true);
     pageName = name;
-    $('page-in').innerHTML = rankings();
+    $('page-in').innerHTML = render();
     wireRankings();
     $('page').hidden = false; $('page').scrollTop = 0;
-    $('nav-rankings').setAttribute('aria-pressed', String(name === 'rankings'));
+    $('nav-rankings').setAttribute('aria-pressed', 'true');
     if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
     $('page-in').focus({ preventScroll: true });
   }
@@ -181,7 +181,7 @@
     if ($('page').hidden) return;
     $('page').hidden = true; pageName = null;
     $('nav-rankings').removeAttribute('aria-pressed');
-    if (!keepHash && /^#rankings$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    if (!keepHash && /^#(rankings|effort)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   }
 
   // ---------- hut rankings ----------
@@ -214,7 +214,7 @@
       if (typeof v !== 'number') return '<td class="rk-c is-empty ' + cls + '"><span aria-label="Not rated yet">–</span></td>';
       return '<td class="rk-c ' + cls + '" style="--s:' + clampN(v / R.scale).toFixed(2) + '"><b>' + (dp ? v.toFixed(1) : fmt(v, v % 1 ? 1 : 0)) + '</b></td>';
     };
-    var h = '<h1>Hut rankings</h1><p class="lede">Every hut I have reached, scored out of ' + R.scale + '. Select a column heading to rank the huts by it, and again to flip the order.</p>';
+    var h = tabs() + '<h1>Hut rankings</h1><p class="lede">Every hut I have reached, scored out of ' + R.scale + '. Select a column heading to rank the huts by it, and again to flip the order.</p>';
     if (!any) h += '<p class="rk-empty">No scores yet. The grid fills in as I rate each hut.</p>';
     h += '<div class="rk-wrap"><table class="rk"><thead><tr>' + head('hut', 'Hut', '', 'rk-h');
     R.categories.forEach(function (c) { h += head(c.id, c.label, c.note); });
@@ -232,15 +232,150 @@
     return h;
   }
   function clampN(x) { return Math.max(0, Math.min(1, x)); }
+  function render() { return pageName === 'effort' ? effort() : rankings(); }
+  function tabs() {
+    var b = function (id, label) { return '<button type="button" data-page="' + id + '" aria-pressed="' + (pageName === id) + '">' + label + '</button>'; };
+    return '<div class="rk-tabs" role="group" aria-label="Tables">' + b('rankings', 'Hut ratings') + b('effort', 'Effort to reach') + '</div>';
+  }
+
+  // ---------- effort to reach each hut ----------
+  // One row per SAC hut reached with the watch running. The leg is from the start of that day's recording
+  // (or from the hut before it, if that was reached the same day) to the first arrival at the hut.
+  var WATCH = window.WM_WATCH || {}, effRows = null, effBy = 'score', effDir = -1;
+  var EFF = [
+    { id: 'time', label: 'Time to hut', note: 'Clock time from setting off to arriving, stops included. Longer scores higher' },
+    { id: 'gain', label: 'Climb', note: 'Metres climbed on the way to the hut. More scores higher' },
+    { id: 'pace', label: 'Pace', note: 'Average speed over the leg, stops included. Faster scores higher' },
+    { id: 'hr', label: 'Heart rate', note: 'Average heart rate on the way up. Higher scores higher' },
+    { id: 'ele', label: 'Hut height', note: 'Height of the hut above sea level. Higher scores higher' },
+    { id: 'wx', label: 'Weather', note: 'How rough it was at the hour I arrived: cold, gusts, rain or snow. Rougher scores higher' }
+  ];
+  function hav(a, b) {
+    var r = Math.PI / 180, dl = (b[1] - a[1]) * r, dn = (b[0] - a[0]) * r;
+    var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dn / 2) * Math.sin(dn / 2);
+    return 12742000 * Math.asin(Math.sqrt(x));
+  }
+  function weatherAt(l, T) { // the model's weather at the hut for clock time T (hours from midnight of day one)
+    var d = Math.max(0, Math.min(l.weather.length - 1, Math.floor(T / 24))), day = l.weather[d];
+    if (!day) return null;
+    var x = Math.max(0, Math.min(16, T - 24 * d - 5)), i = Math.floor(x), j = Math.min(16, i + 1), t = x - i;
+    var v = function (a) { return a[i] + (a[j] - a[i]) * t; };
+    var temp = v(day.temp), rain = v(day.rain), gust = v(day.gusts);
+    var snow = rain > 0.04 && (temp <= 0.8 || (day.snow > 0 && temp <= 2.5));
+    // rough weather out of 10: up to 3.5 for cold (12° down to -10°), 3 for gusts (15 to 65 km/h), 3.5 for rain or snow (to 3 mm an hour)
+    var rough = 3.5 * clampN((12 - temp) / 22) + 3 * clampN((gust - 15) / 50) + 3.5 * clampN(rain / 3);
+    return { temp: temp, gust: gust, rain: rain, snow: snow, rough: rough };
+  }
+  function effortRows() {
+    if (effRows) return effRows;
+    var rows = [];
+    LOGS.forEach(function (l) {
+      var w = WATCH[l.id];
+      if (!w || !l.track || !l.huts.length) return;
+      var tr = l.track, cum = [0], i, prev = 0;
+      for (i = 1; i < tr.length; i++) cum.push(cum[i - 1] + hav(tr[i - 1], tr[i]));
+      var dayEnd = function (k) { return w.days[k].end + 24 * k + 0.02; }, dayStart = function (k) { return w.days[k].start + 24 * k - 0.02; };
+      l.huts.forEach(function (h) {
+        var bi = prev, bd = 1e9, ai, d;
+        for (i = prev; i < tr.length; i++) { d = hav(tr[i], h.at); if (d < bd - 25) { bd = d; bi = i; } }
+        ai = bi; for (i = prev; i <= bi; i++) if (hav(tr[i], h.at) < Math.max(bd + 40, 120)) { ai = i; break; }
+        var s1 = Math.min(w.t.length - 1, Math.round(cum[ai] / w.step)), day = -1;
+        w.days.forEach(function (x, k) { if (w.t[s1] >= dayStart(k) && w.t[s1] <= dayEnd(k)) day = k; });
+        if (day < 0) { // the sample falls in the night between two recordings: it belongs to the end of the day before
+          day = 0; w.days.forEach(function (x, k) { if (w.t[s1] > dayEnd(k)) day = k; });
+          while (s1 > 0 && w.t[s1] > dayEnd(day)) s1--;
+        }
+        var s0 = Math.round(cum[prev] / w.step); while (s0 < s1 && w.t[s0] < dayStart(day)) s0++;
+        var i0 = prev; while (i0 < ai && cum[i0] < s0 * w.step) i0++;
+        var up = 0, ref = tr[i0][2];
+        for (i = i0 + 1; i <= ai; i++) { if (tr[i][2] > ref + 4) { up += tr[i][2] - ref; ref = tr[i][2]; } else if (tr[i][2] < ref - 4) ref = tr[i][2]; }
+        var hrs = w.t[s1] - w.t[s0], km = (cum[ai] - cum[i0]) / 1000, hs = 0, n = 0;
+        for (i = s0; i <= s1; i++) if (w.hr && w.hr[i]) { hs += w.hr[i]; n++; }
+        prev = ai;
+        var m = null; HUTS.forEach(function (x) { if (x.log === l.id && hav(x.at, h.at) < 250) m = x; });
+        if (!m || !h.sac || hrs <= 0 || !n) return;
+        var wx = weatherAt(l, w.t[s1]);
+        rows.push({ h: m, l: l, km: km, date: l.dates[Math.min(day, l.dates.length - 1)], wxAt: wx,
+          v: { time: hrs, gain: up, pace: km / hrs, hr: hs / n, ele: m.ele, wx: wx ? wx.rough : null } });
+      });
+    });
+    // each measure becomes a score from 0 (the lowest in the table) to 10 (the highest); the effort score is their average, out of 100
+    EFF.forEach(function (c) {
+      var vals = rows.map(function (r) { return r.v[c.id]; }).filter(function (x) { return x != null; });
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      rows.forEach(function (r) { r.s = r.s || {}; r.s[c.id] = r.v[c.id] == null ? null : hi > lo ? 10 * (r.v[c.id] - lo) / (hi - lo) : 5; });
+    });
+    rows.forEach(function (r) {
+      var sum = 0, n = 0; EFF.forEach(function (c) { if (r.s[c.id] != null) { sum += r.s[c.id]; n++; } });
+      r.s.score = n ? 10 * sum / n : null;
+    });
+    return (effRows = rows);
+  }
+  var hmin = function (h) { var m = Math.round(h * 60); return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); };
+  function effort() {
+    var rows = effortRows().slice();
+    rows.sort(function (a, b) {
+      if (effBy === 'hut') return effDir * -1 * a.h.n.localeCompare(b.h.n, 'de');
+      var x = a.s[effBy], y = b.s[effBy];
+      if (x == null || y == null) return (x == null) - (y == null);
+      return effDir * (x - y) || a.h.no - b.h.no;
+    });
+    var head = function (id, label, note, cls) {
+      var on = effBy === id, dir = on ? (effDir < 0 ? 'descending' : 'ascending') : 'none';
+      var next = on ? (effDir < 0 ? 'lowest first' : 'highest first') : 'highest first';
+      if (id === 'hut') { dir = on ? (effDir < 0 ? 'ascending' : 'descending') : 'none'; next = on && effDir < 0 ? 'Z to A' : 'A to Z'; }
+      return '<th scope="col" class="' + (cls || '') + '" aria-sort="' + dir + '"><button type="button" data-sort="' + id + '" title="' + esc((note ? note + '. ' : '') + 'Sort ' + next) + '">' +
+        '<span>' + esc(label) + '</span><i aria-hidden="true">' + (on ? (dir === 'descending' ? '▼' : '▲') : '↕') + '</i></button></th>';
+    };
+    var show = {
+      time: function (r) { return ['<b>' + hmin(r.v.time) + '</b>', fmt(r.km, 1) + ' km']; },
+      gain: function (r) { return ['<b>' + fmt(r.v.gain) + '</b>', 'm up']; },
+      pace: function (r) { return ['<b>' + fmt(r.v.pace, 1) + '</b>', 'km/h']; },
+      hr: function (r) { return ['<b>' + fmt(r.v.hr) + '</b>', 'bpm']; },
+      ele: function (r) { return ['<b>' + fmt(r.v.ele) + '</b>', 'm']; },
+      wx: function (r) {
+        var w = r.wxAt; if (!w) return ['<span>–</span>', ''];
+        return ['<b>' + Math.round(w.temp) + '°</b>', (w.rain >= 0.1 ? (w.snow ? 'snow, ' : 'rain, ') : 'dry, ') + 'gusts ' + Math.round(w.gust)];
+      }
+    };
+    var h = tabs() + '<h1>Effort to reach</h1><p class="lede">How hard each hut was to get to, from my watch and the weather on the day. Select a column heading to rank the huts by it, and again to flip the order.</p>';
+    h += '<div class="rk-wrap"><table class="rk rk-eff"><thead><tr>' + head('hut', 'Hut', '', 'rk-h');
+    EFF.forEach(function (c) { h += head(c.id, c.label, c.note); });
+    h += head('score', 'Effort score', 'Average of the six, out of 100', 'rk-o') + '</tr></thead><tbody>';
+    var rank = 0;
+    rows.forEach(function (r) {
+      if (effBy !== 'hut') rank++;
+      h += '<tr><th scope="row" class="rk-h" lang="de"><em>' + (effBy !== 'hut' ? rank : '') + '</em><button type="button" data-log="' + r.l.id + '">' + esc(r.h.n) + '</button>' +
+        '<span>' + day(r.date) + ', ' + esc(r.l.kind.toLowerCase()) + '</span></th>';
+      EFF.forEach(function (c) {
+        var p = show[c.id](r);
+        h += '<td class="rk-c ' + (effBy === c.id ? 'is-sorted' : '') + '" style="--s:' + clampN((r.s[c.id] || 0) / 10).toFixed(2) + '">' + p[0] + (p[1] ? '<small>' + p[1] + '</small>' : '') + '</td>';
+      });
+      h += '<td class="rk-c rk-o ' + (effBy === 'score' ? 'is-sorted' : '') + '" style="--s:' + clampN(r.s.score / 100).toFixed(2) + '"><b>' + Math.round(r.s.score) + '</b></td></tr>';
+    });
+    var have = {}; rows.forEach(function (r) { have[r.h.n] = 1; });
+    var missing = visited.filter(function (x) { return !have[x.n]; }).map(function (x) { return x.n; });
+    h += '</tbody></table></div><div class="rk-key"><h2>How the effort score works</h2>' +
+      '<p>Each row is the leg to one hut: from setting off that day, or from the hut before it if I reached two in a day, to the moment I arrived. ' +
+      'Each of the six measures is turned into a score from 0 for the lowest in the table to 10 for the highest. The effort score is the average of the six, out of 100, with every measure counting the same. ' +
+      'The deeper the red, the higher that measure scored.</p><dl>' +
+      EFF.map(function (c) { return '<div><dt>' + esc(c.label) + '</dt><dd>' + esc(c.note) + '.</dd></div>'; }).join('') + '</dl>' +
+      '<p>Weather is the model’s hour at the hut, not a measurement: cold counts from 12° down to -10°, gusts from 15 to 65 km/h, rain or snow up to 3 mm an hour.' +
+      (missing.length ? ' Not in the table, because the watch was not running: ' + esc(missing.join(', ')) + '.' : '') + '</p></div>';
+    return h;
+  }
   function wireRankings() {
     $('page-in').onclick = function (e) {
-      var s = e.target.closest('[data-sort]'), l = e.target.closest('[data-log]');
+      var s = e.target.closest('[data-sort]'), l = e.target.closest('[data-log]'), t = e.target.closest('[data-page]');
+      if (t) { if (t.dataset.page !== pageName) openPage(t.dataset.page); return; }
       if (s) {
-        if (sortBy === s.dataset.sort) sortDir = -sortDir; else { sortBy = s.dataset.sort; sortDir = -1; }
+        var key = s.dataset.sort;
+        if (pageName === 'effort') { if (effBy === key) effDir = -effDir; else { effBy = key; effDir = -1; } }
+        else if (sortBy === key) sortDir = -sortDir; else { sortBy = key; sortDir = -1; }
         var wrap = $('page-in').querySelector('.rk-wrap'), x = wrap ? wrap.scrollLeft : 0, y = $('page').scrollTop;
-        $('page-in').innerHTML = rankings();
+        $('page-in').innerHTML = render();
         $('page').scrollTop = y; wrap = $('page-in').querySelector('.rk-wrap'); if (wrap) wrap.scrollLeft = x;
-        var again = $('page-in').querySelector('[data-sort="' + sortBy + '"]'); if (again) again.focus({ preventScroll: true });
+        var again = $('page-in').querySelector('[data-sort="' + key + '"]'); if (again) again.focus({ preventScroll: true });
       } else if (l) { closePage(true); A.openLog(l.dataset.log); }
     };
   }
@@ -251,9 +386,9 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('page').hidden && $('lightbox').hidden) closePage(); });
   window.addEventListener('hashchange', function () {
     var id = location.hash.replace('#', '');
-    if (id === 'rankings') openPage(id); else closePage(true);
+    if (id === 'rankings' || id === 'effort') openPage(id); else closePage(true);
   });
-  if (/^#rankings$/.test(location.hash)) openPage(location.hash.slice(1));
+  if (/^#(rankings|effort)$/.test(location.hash)) openPage(location.hash.slice(1));
 
   window.WMPages = { mission: mission, missionWire: missionWire, openPage: openPage, closePage: closePage };
 })();

@@ -79,3 +79,8 @@ Snow line and fog top are estimated from the model points (see `level()` and `is
 ## Hut details
 
 `source/hut_info_raw.tsv` holds beds, winter room, website and booking link (OpenStreetMap) and the nearest public transport stop (transport.opendata.ch, height from swisstopo) for every hut, gathered 27 Nov 2026. `python3 tools/make_hutinfo.py` turns it into `site/js/hutinfo.js`. A white dot on the map opens the card; each logbook's hut section shows the same facts. The stop is the closest by straight line, which is not always the usual approach.
+
+## Effort to reach
+
+The Rankings page has a second table, "Effort to reach" (`#effort`), worked out in `site/js/pages.js` from the watch data and the baked weather.
+One row per SAC hut reached with the watch running; six measures (time, climb, pace, heart rate, hut height, weather at arrival) each scaled 0 to 10 across the table and averaged into a score out of 100.
