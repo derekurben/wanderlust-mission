@@ -367,6 +367,7 @@ body.is-night #clock-watch { color: #F2F4F6; }
 .gallery { position: fixed; top: var(--bar-h); left: 0; right: 0; bottom: 0; z-index: 29; background: var(--paper); overflow-y: auto; }
 .gallery-in { max-width: 1500px; margin: 0 auto; padding: 34px 32px 80px; outline: none; }
 .gallery h1 { font-stretch: 66%; font-weight: 800; font-size: 64px; line-height: .95; }
+.gallery .rk-h2 { font-stretch: 66%; font-weight: 800; font-size: 64px; line-height: .95; }
 .gallery .lede { margin-top: 12px; max-width: 60ch; font-size: 17px; }
 .g-sec { margin-top: 44px; }
 .g-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 3px solid var(--ink); padding-top: 12px; }
@@ -396,6 +397,7 @@ body.is-night #clock-watch { color: #F2F4F6; }
   .brand { padding-right: 8px; gap: 9px; }
   .gallery-in { padding: 22px 12px 60px; }
   .gallery h1 { font-size: 44px; }
+  .gallery .rk-h2 { font-size: 44px; }
   .g-item { height: 130px; }
   .lightbox img { padding: 56px 6px 4px; }
   .lb-prev, .lb-next { top: auto; bottom: 74px; }
@@ -618,11 +620,8 @@ body.replaying .mapctl { display: none; }
 .effort li b small { font-size: 15px; font-weight: 700; color: var(--granite); }
 .effort li i { font-style: normal; color: var(--granite); }
 .effort .note { margin-top: 4px; }
-/* the switch between the two tables on the rankings page */
-.rk-tabs { display: inline-flex; border: 2px solid var(--ink); border-radius: 3px; margin-bottom: 22px; }
-.rk-tabs button { border: 0; background: var(--paper); padding: 8px 16px; font-weight: 700; font-size: 14px; }
-.rk-tabs button + button { border-left: 2px solid var(--ink); }
-.rk-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+/* the effort table sits under the ratings on the same page */
+.rk-second { margin-top: 64px; padding-top: 40px; border-top: 3px solid var(--ink); }
 .rk-eff .rk-c small { display: block; margin-top: 3px; font-size: 12px; color: var(--granite); white-space: nowrap; }
 
 .rk-key h2 { font-stretch: 70%; font-weight: 800; font-size: 22px; }

@@ -82,5 +82,5 @@ Snow line and fog top are estimated from the model points (see `level()` and `is
 
 ## Effort to reach
 
-The Rankings page has a second table, "Effort to reach" (`#effort`), worked out in `site/js/pages.js` from the watch data and the baked weather.
+The Rankings page has a second table below the ratings, "Effort to reach" (`#effort` scrolls to it), worked out in `site/js/pages.js` from the watch data and the baked weather.
 One row per SAC hut reached with the watch running; six measures (time, climb, pace, heart rate, hut height, weather at arrival) each scaled 0 to 10 across the table and averaged into a score out of 100.

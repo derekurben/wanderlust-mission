@@ -173,6 +173,7 @@
     $('page-in').innerHTML = render();
     wireRankings();
     $('page').hidden = false; $('page').scrollTop = 0;
+    if (name === 'effort') { var sec = $('effort-table'); if (sec) $('page').scrollTop = sec.offsetTop - 12; }
     $('nav-rankings').setAttribute('aria-pressed', 'true');
     if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
     $('page-in').focus({ preventScroll: true });
@@ -214,7 +215,7 @@
       if (typeof v !== 'number') return '<td class="rk-c is-empty ' + cls + '"><span aria-label="Not rated yet">–</span></td>';
       return '<td class="rk-c ' + cls + '" style="--s:' + clampN(v / R.scale).toFixed(2) + '"><b>' + (dp ? v.toFixed(1) : fmt(v, v % 1 ? 1 : 0)) + '</b></td>';
     };
-    var h = tabs() + '<h1>Hut rankings</h1><p class="lede">Every hut I have reached, scored out of ' + R.scale + '. Select a column heading to rank the huts by it, and again to flip the order.</p>';
+    var h = '<h1>Hut rankings</h1><p class="lede">Every hut I have reached, scored out of ' + R.scale + '. Select a column heading to rank the huts by it, and again to flip the order.</p>';
     if (!any) h += '<p class="rk-empty">No scores yet. The grid fills in as I rate each hut.</p>';
     h += '<div class="rk-wrap"><table class="rk"><thead><tr>' + head('hut', 'Hut', '', 'rk-h');
     R.categories.forEach(function (c) { h += head(c.id, c.label, c.note); });
@@ -232,11 +233,7 @@
     return h;
   }
   function clampN(x) { return Math.max(0, Math.min(1, x)); }
-  function render() { return pageName === 'effort' ? effort() : rankings(); }
-  function tabs() {
-    var b = function (id, label) { return '<button type="button" data-page="' + id + '" aria-pressed="' + (pageName === id) + '">' + label + '</button>'; };
-    return '<div class="rk-tabs" role="group" aria-label="Tables">' + b('rankings', 'Hut ratings') + b('effort', 'Effort to reach') + '</div>';
-  }
+  function render() { return rankings() + '<section class="rk-second" id="effort-table">' + effort() + '</section>'; } // ratings first, effort below
 
   // ---------- effort to reach each hut ----------
   // One row per SAC hut reached with the watch running. The leg is from the start of that day's recording
@@ -338,7 +335,7 @@
         return ['<b>' + Math.round(w.temp) + '°</b>', (w.rain >= 0.1 ? (w.snow ? 'snow, ' : 'rain, ') : 'dry, ') + 'gusts ' + Math.round(w.gust)];
       }
     };
-    var h = tabs() + '<h1>Effort to reach</h1><p class="lede">How hard each hut was to get to, from my watch and the weather on the day. Select a column heading to rank the huts by it, and again to flip the order.</p>';
+    var h = '<h2 class="rk-h2">Effort to reach</h2><p class="lede">How hard each hut was to get to, from my watch and the weather on the day. The columns sort the same way.</p>';
     h += '<div class="rk-wrap"><table class="rk rk-eff"><thead><tr>' + head('hut', 'Hut', '', 'rk-h');
     EFF.forEach(function (c) { h += head(c.id, c.label, c.note); });
     h += head('score', 'Effort score', 'Average of the six, out of 100', 'rk-o') + '</tr></thead><tbody>';
@@ -366,16 +363,15 @@
   }
   function wireRankings() {
     $('page-in').onclick = function (e) {
-      var s = e.target.closest('[data-sort]'), l = e.target.closest('[data-log]'), t = e.target.closest('[data-page]');
-      if (t) { if (t.dataset.page !== pageName) openPage(t.dataset.page); return; }
+      var s = e.target.closest('[data-sort]'), l = e.target.closest('[data-log]');
       if (s) {
-        var key = s.dataset.sort;
-        if (pageName === 'effort') { if (effBy === key) effDir = -effDir; else { effBy = key; effDir = -1; } }
+        var key = s.dataset.sort, eff = !!s.closest('.rk-eff');
+        if (eff) { if (effBy === key) effDir = -effDir; else { effBy = key; effDir = -1; } }
         else if (sortBy === key) sortDir = -sortDir; else { sortBy = key; sortDir = -1; }
-        var wrap = $('page-in').querySelector('.rk-wrap'), x = wrap ? wrap.scrollLeft : 0, y = $('page').scrollTop;
+        var xs = [].map.call($('page-in').querySelectorAll('.rk-wrap'), function (w) { return w.scrollLeft; }), y = $('page').scrollTop;
         $('page-in').innerHTML = render();
-        $('page').scrollTop = y; wrap = $('page-in').querySelector('.rk-wrap'); if (wrap) wrap.scrollLeft = x;
-        var again = $('page-in').querySelector('[data-sort="' + key + '"]'); if (again) again.focus({ preventScroll: true });
+        $('page').scrollTop = y; [].forEach.call($('page-in').querySelectorAll('.rk-wrap'), function (w, k) { w.scrollLeft = xs[k] || 0; });
+        var again = $('page-in').querySelector((eff ? '.rk-eff' : '.rk:not(.rk-eff)') + ' [data-sort="' + key + '"]'); if (again) again.focus({ preventScroll: true });
       } else if (l) { closePage(true); A.openLog(l.dataset.log); }
     };
   }
