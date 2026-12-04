@@ -432,6 +432,7 @@
       '<div class="sheet"><p class="kicker">Logbook ' + l.no + '</p><h1>' + esc(l.title) + '</h1><p class="lede">' + esc(l.sub) + '</p>' +
       (facts.length ? '<p class="facts">' + facts.join('') + '</p>' : '') +
       (stats ? '<dl class="stats">' + stats + '</dl>' : '') +
+      '<div class="effort-slot" data-log="' + l.id + '"></div>' +
       (l.track ? '<p class="howto">Scroll to walk the route. The hiker on the map keeps pace with the story, and the light and weather on the mountains follow the day' + (l.window ? '' : ', at estimated times') + '.</p>' +
         '<div class="actions"><button type="button" class="btn" id="fly-go"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg>Fly the route</button>' +
         l.huts.map(function (h, k) {
@@ -454,6 +455,7 @@
         (l.eleSrc === 'dem' ? ' This route was saved without heights, so the elevations come from the terrain model.' : '') + '</p></section>' : '') +
       nextPrev(l) + '</div>';
     openPanel(html, true);
+    if (window.WMPages && WMPages.fillEffort) WMPages.fillEffort(); // pages.js fills the slot itself if it loads after this
     var hi = $('panel-body').querySelector('.hero img');
     if (hi) hi.addEventListener('error', function () { this.parentNode.style.display = 'none'; });
     var act = document.querySelector('.rail-item[data-id="' + id + '"]');

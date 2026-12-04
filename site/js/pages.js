@@ -390,5 +390,20 @@
   });
   if (/^#(rankings|effort)$/.test(location.hash)) openPage(location.hash.slice(1));
 
-  window.WMPages = { mission: mission, missionWire: missionWire, openPage: openPage, closePage: closePage };
+  // The effort score at the top of a logbook: one line per hut on that trip that is in the effort table.
+  function fillEffort() {
+    var slot = document.querySelector('#panel-body .effort-slot');
+    if (!slot || slot.firstChild) return;
+    var all = effortRows().slice().sort(function (a, b) { return b.s.score - a.s.score; });
+    var mine = all.filter(function (r) { return r.l.id === slot.dataset.log; }).sort(function (a, b) { return a.h.no - b.h.no; });
+    if (!mine.length) return;
+    var nth = function (n) { return n === 1 ? 'The hardest' : n === all.length ? 'The easiest' : n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th') + ' hardest'; };
+    slot.innerHTML = '<div class="effort"><h2>Effort to reach</h2><ul>' + mine.map(function (r) {
+      return '<li>' + (mine.length > 1 ? '<span lang="de">' + esc(r.h.n) + '</span>' : '') + '<b>' + Math.round(r.s.score) + '<small> / 100</small></b>' +
+        '<i>' + nth(all.indexOf(r) + 1) + ' of ' + all.length + ' huts</i></li>';
+    }).join('') + '</ul><p class="note">From time, climb, pace, heart rate, hut height and weather. <a href="#effort">See the full table</a></p></div>';
+  }
+  fillEffort();
+
+  window.WMPages = { mission: mission, missionWire: missionWire, openPage: openPage, closePage: closePage, fillEffort: fillEffort };
 })();
