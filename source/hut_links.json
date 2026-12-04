@@ -1,0 +1,2447 @@
+[
+{
+"km": 29.4,
+"up": 1585,
+"down": 1536,
+"h": 12.03,
+"t": 2,
+"graded": 0.39,
+"ferry": false,
+"a": "Chamanna da Grialetsch",
+"b": "Chamanna d'Es-cha",
+"i": 1,
+"j": 72,
+"crow": 11.8,
+"snap": 14
+},
+{
+"km": 20.6,
+"up": 1191,
+"down": 1407,
+"h": 9.36,
+"t": 2,
+"graded": 0.32,
+"ferry": false,
+"a": "Chamanna da Grialetsch",
+"b": "Chamanna dal Linard",
+"i": 1,
+"j": 75,
+"crow": 12.1,
+"snap": 14
+},
+{
+"km": 13.5,
+"up": 830,
+"down": 748,
+"h": 5.96,
+"t": 2,
+"graded": 0.96,
+"ferry": false,
+"a": "Chamanna da Grialetsch",
+"b": "Kesch-Hütte",
+"i": 1,
+"j": 100,
+"crow": 9.7,
+"snap": 14
+},
+{
+"km": 15.5,
+"up": 1135,
+"down": 1044,
+"h": 7.81,
+"t": 3,
+"graded": 0.74,
+"ferry": false,
+"a": "Glattalphütte",
+"b": "Glärnischhütte",
+"i": 2,
+"j": 10,
+"crow": 11.6,
+"snap": 22
+},
+{
+"km": 32.4,
+"up": 2018,
+"down": 1802,
+"h": 14.38,
+"t": 3,
+"graded": 0.63,
+"ferry": false,
+"a": "Glattalphütte",
+"b": "Fridolinshütten",
+"i": 2,
+"j": 11,
+"crow": 12.1,
+"snap": 11
+},
+{
+"a": "Glattalphütte",
+"b": "Planurahütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 19 seconds"
+},
+{
+"km": 29.2,
+"up": 2321,
+"down": 1760,
+"h": 14.91,
+"t": 3,
+"graded": 0.66,
+"ferry": false,
+"a": "Glattalphütte",
+"b": "Claridenhütte",
+"i": 2,
+"j": 80,
+"crow": 7.9,
+"snap": 11
+},
+{
+"km": 30.5,
+"up": 2478,
+"down": 1874,
+"h": 15.82,
+"t": 3,
+"graded": 0.75,
+"ferry": false,
+"a": "Glattalphütte",
+"b": "Muttseehütte",
+"i": 2,
+"j": 114,
+"crow": 12.8,
+"snap": 11
+},
+{
+"km": 11.2,
+"up": 887,
+"down": 909,
+"h": 6.17,
+"t": 4,
+"graded": 0.87,
+"ferry": false,
+"a": "Voralphütte",
+"b": "Salbithütte",
+"i": 4,
+"j": 8,
+"crow": 5.1,
+"snap": 9
+},
+{
+"km": 27.3,
+"up": 1318,
+"down": 1296,
+"h": 10.4,
+"t": 4,
+"graded": 0.36,
+"ferry": false,
+"a": "Voralphütte",
+"b": "Sewenhütte",
+"i": 4,
+"j": 9,
+"crow": 6.7,
+"snap": 9
+},
+{
+"km": 14.8,
+"up": 1146,
+"down": 830,
+"h": 7.34,
+"t": 4,
+"graded": 0.73,
+"ferry": false,
+"a": "Voralphütte",
+"b": "Dammahütte",
+"i": 4,
+"j": 16,
+"crow": 5.6,
+"snap": 9
+},
+{
+"km": 13.8,
+"up": 984,
+"down": 739,
+"h": 6.48,
+"t": 4,
+"graded": 0.65,
+"ferry": false,
+"a": "Voralphütte",
+"b": "Bergseehütte",
+"i": 4,
+"j": 24,
+"crow": 3.7,
+"snap": 9
+},
+{
+"a": "Voralphütte",
+"b": "Chelenalphütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 16 seconds"
+},
+{
+"a": "Voralphütte",
+"b": "Salbitschijenbiwak",
+"error": "HTTP 400 pass1 timeout after 13 seconds"
+},
+{
+"km": 30.1,
+"up": 1440,
+"down": 1307,
+"h": 11.24,
+"t": 4,
+"graded": 0.32,
+"ferry": false,
+"a": "Voralphütte",
+"b": "Sustlihütte",
+"i": 4,
+"j": 136,
+"crow": 6.9,
+"snap": 10
+},
+{
+"km": 38.5,
+"up": 2338,
+"down": 1668,
+"h": 15.94,
+"t": 4,
+"graded": 0.25,
+"ferry": false,
+"a": "Voralphütte",
+"b": "Tierberglihütte",
+"i": 4,
+"j": 138,
+"crow": 5.7,
+"snap": 9
+},
+{
+"km": 30.4,
+"up": 2338,
+"down": 2627,
+"h": 16.85,
+"t": 3,
+"graded": 0.53,
+"ferry": false,
+"a": "Leglerhütte",
+"b": "Glärnischhütte",
+"i": 6,
+"j": 10,
+"crow": 12.1,
+"snap": 22
+},
+{
+"km": 18.0,
+"up": 1384,
+"down": 1658,
+"h": 10.18,
+"t": 3,
+"graded": 0.81,
+"ferry": false,
+"a": "Leglerhütte",
+"b": "Martinsmadhütte",
+"i": 6,
+"j": 108,
+"crow": 9.1,
+"snap": 10
+},
+{
+"km": 25.4,
+"up": 2102,
+"down": 1878,
+"h": 13.94,
+"t": 3,
+"graded": 0.57,
+"ferry": false,
+"a": "Leglerhütte",
+"b": "Muttseehütte",
+"i": 6,
+"j": 114,
+"crow": 9.1,
+"snap": 10
+},
+{
+"km": 37.7,
+"up": 1659,
+"down": 1110,
+"h": 13.3,
+"t": 2,
+"graded": 0.66,
+"ferry": false,
+"a": "Capanna Piansecco",
+"b": "Albert-Heim-Hütte",
+"i": 7,
+"j": 15,
+"crow": 12.7,
+"snap": 22
+},
+{
+"km": 17.0,
+"up": 1172,
+"down": 1299,
+"h": 8.63,
+"t": 3,
+"graded": 0.75,
+"ferry": false,
+"a": "Capanna Piansecco",
+"b": "Capanna Basodino (Robiei)",
+"i": 7,
+"j": 59,
+"crow": 6.9,
+"snap": 14
+},
+{
+"km": 6.9,
+"up": 502,
+"down": 152,
+"h": 2.84,
+"t": 2,
+"graded": 0.47,
+"ferry": false,
+"a": "Capanna Piansecco",
+"b": "Capanna Corno Gries",
+"i": 7,
+"j": 62,
+"crow": 5.6,
+"snap": 14
+},
+{
+"km": 11.9,
+"up": 1179,
+"down": 588,
+"h": 6.59,
+"t": 3,
+"graded": 0.52,
+"ferry": false,
+"a": "Capanna Piansecco",
+"b": "Capanna Cristallina",
+"i": 7,
+"j": 63,
+"crow": 4.9,
+"snap": 17
+},
+{
+"a": "Capanna Piansecco",
+"b": "Rotondohütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 3 seconds"
+},
+{
+"km": 18.9,
+"up": 1493,
+"down": 1449,
+"h": 10.24,
+"t": 2,
+"graded": 0.48,
+"ferry": false,
+"a": "Salbithütte",
+"b": "Sewenhütte",
+"i": 8,
+"j": 9,
+"crow": 8.1,
+"snap": 9
+},
+{
+"km": 14.0,
+"up": 1326,
+"down": 989,
+"h": 8.15,
+"t": 2,
+"graded": 0.58,
+"ferry": false,
+"a": "Salbithütte",
+"b": "Dammahütte",
+"i": 8,
+"j": 16,
+"crow": 8.0,
+"snap": 8
+},
+{
+"km": 13.0,
+"up": 1164,
+"down": 898,
+"h": 7.3,
+"t": 2,
+"graded": 0.49,
+"ferry": false,
+"a": "Salbithütte",
+"b": "Bergseehütte",
+"i": 8,
+"j": 24,
+"crow": 5.5,
+"snap": 8
+},
+{
+"a": "Salbithütte",
+"b": "Camona da Maighels",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 2 seconds"
+},
+{
+"a": "Salbithütte",
+"b": "Salbitschijenbiwak",
+"error": "HTTP 400 pass1 timeout after 10 seconds"
+},
+{
+"km": 24.2,
+"up": 1444,
+"down": 2072,
+"h": 11.98,
+"t": 3,
+"graded": 0.79,
+"ferry": false,
+"a": "Salbithütte",
+"b": "Treschhütte",
+"i": 8,
+"j": 140,
+"crow": 8.8,
+"snap": 15
+},
+{
+"km": 61.6,
+"up": 2953,
+"down": 2808,
+"h": 23.16,
+"t": 3,
+"graded": 0.28,
+"ferry": false,
+"a": "Sewenhütte",
+"b": "Rugghubelhütte",
+"i": 9,
+"j": 14,
+"crow": 11.9,
+"snap": 17
+},
+{
+"km": 34.0,
+"up": 2133,
+"down": 2378,
+"h": 16.12,
+"t": 3,
+"graded": 0.26,
+"ferry": false,
+"a": "Sewenhütte",
+"b": "Kröntenhütte",
+"i": 9,
+"j": 17,
+"crow": 7.2,
+"snap": 13
+},
+{
+"a": "Sewenhütte",
+"b": "Grassenbiwak",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 16 seconds"
+},
+{
+"km": 22.7,
+"up": 1701,
+"down": 1642,
+"h": 11.79,
+"t": 4,
+"graded": 0.4,
+"ferry": false,
+"a": "Sewenhütte",
+"b": "Leutschachhütte",
+"i": 9,
+"j": 104,
+"crow": 7.4,
+"snap": 9
+},
+{
+"km": 45.7,
+"up": 3029,
+"down": 3223,
+"h": 22.26,
+"t": 3,
+"graded": 0.4,
+"ferry": false,
+"a": "Sewenhütte",
+"b": "Spannorthütte",
+"i": 9,
+"j": 134,
+"crow": 6.0,
+"snap": 9
+},
+{
+"km": 7.5,
+"up": 704,
+"down": 593,
+"h": 4.47,
+"t": 3,
+"graded": 0.51,
+"ferry": false,
+"a": "Sewenhütte",
+"b": "Sustlihütte",
+"i": 9,
+"j": 136,
+"crow": 3.9,
+"snap": 10
+},
+{
+"km": 20.8,
+"up": 805,
+"down": 1478,
+"h": 8.24,
+"t": 4,
+"graded": 0.18,
+"ferry": false,
+"a": "Sewenhütte",
+"b": "Treschhütte",
+"i": 9,
+"j": 140,
+"crow": 10.3,
+"snap": 15
+},
+{
+"km": 1.7,
+"up": 326,
+"down": 0,
+"h": 1.3,
+"t": 2,
+"graded": 0.88,
+"ferry": false,
+"a": "Fridolinshütten",
+"b": "Grünhornhütte",
+"i": 11,
+"j": 12,
+"crow": 1.4,
+"snap": 6
+},
+{
+"a": "Fridolinshütten",
+"b": "Planurahütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 9 seconds"
+},
+{
+"km": 39.6,
+"up": 3085,
+"down": 2886,
+"h": 21.01,
+"t": 3,
+"graded": 0.7,
+"ferry": false,
+"a": "Fridolinshütten",
+"b": "Camona da Punteglias",
+"i": 11,
+"j": 56,
+"crow": 4.9,
+"snap": 9
+},
+{
+"km": 7.1,
+"up": 820,
+"down": 476,
+"h": 4.57,
+"t": 2,
+"graded": 0.46,
+"ferry": false,
+"a": "Fridolinshütten",
+"b": "Claridenhütte",
+"i": 11,
+"j": 80,
+"crow": 4.4,
+"snap": 6
+},
+{
+"a": "Fridolinshütten",
+"b": "Hüfihütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 12 seconds"
+},
+{
+"km": 15.7,
+"up": 1630,
+"down": 1244,
+"h": 9.88,
+"t": 2,
+"graded": 0.69,
+"ferry": false,
+"a": "Fridolinshütten",
+"b": "Muttseehütte",
+"i": 11,
+"j": 114,
+"crow": 6.6,
+"snap": 8
+},
+{
+"a": "Grünhornhütte",
+"b": "Planurahütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 5 seconds"
+},
+{
+"km": 60.8,
+"up": 4278,
+"down": 4069,
+"h": 30.0,
+"t": 3,
+"graded": 0.51,
+"ferry": false,
+"a": "Grünhornhütte",
+"b": "Camona da Cavardiras",
+"i": 12,
+"j": 54,
+"crow": 12.3,
+"snap": 15
+},
+{
+"km": 41.3,
+"up": 3085,
+"down": 3216,
+"h": 21.88,
+"t": 3,
+"graded": 0.71,
+"ferry": false,
+"a": "Grünhornhütte",
+"b": "Camona da Punteglias",
+"i": 12,
+"j": 56,
+"crow": 3.9,
+"snap": 9
+},
+{
+"km": 8.8,
+"up": 816,
+"down": 802,
+"h": 5.42,
+"t": 2,
+"graded": 0.54,
+"ferry": false,
+"a": "Grünhornhütte",
+"b": "Claridenhütte",
+"i": 12,
+"j": 80,
+"crow": 5.5,
+"snap": 6
+},
+{
+"a": "Grünhornhütte",
+"b": "Hüfihütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 4 seconds"
+},
+{
+"km": 17.3,
+"up": 1630,
+"down": 1574,
+"h": 10.75,
+"t": 2,
+"graded": 0.71,
+"ferry": false,
+"a": "Grünhornhütte",
+"b": "Muttseehütte",
+"i": 12,
+"j": 114,
+"crow": 7.9,
+"snap": 8
+},
+{
+"km": 64.2,
+"up": 4294,
+"down": 4589,
+"h": 31.51,
+"t": 4,
+"graded": 0.45,
+"ferry": false,
+"a": "Planurahütte",
+"b": "Camona da Cavardiras",
+"i": 13,
+"j": 54,
+"crow": 10.0,
+"snap": 15
+},
+{
+"km": 44.7,
+"up": 3102,
+"down": 3736,
+"h": 23.39,
+"t": 4,
+"graded": 0.6,
+"ferry": false,
+"a": "Planurahütte",
+"b": "Camona da Punteglias",
+"i": 13,
+"j": 56,
+"crow": 7.5,
+"snap": 9
+},
+{
+"km": 8.8,
+"up": 619,
+"down": 1109,
+"h": 5.38,
+"t": 4,
+"graded": 0.12,
+"ferry": false,
+"a": "Planurahütte",
+"b": "Claridenhütte",
+"i": 13,
+"j": 80,
+"crow": 6.1,
+"snap": 6
+},
+{
+"a": "Planurahütte",
+"b": "Hüfihütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 3 seconds"
+},
+{
+"km": 44.0,
+"up": 2054,
+"down": 2443,
+"h": 17.24,
+"t": 3,
+"graded": 0.35,
+"ferry": false,
+"a": "Rugghubelhütte",
+"b": "Kröntenhütte",
+"i": 14,
+"j": 17,
+"crow": 10.0,
+"snap": 17
+},
+{
+"a": "Rugghubelhütte",
+"b": "Grassenbiwak",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 3 seconds"
+},
+{
+"km": 30.9,
+"up": 1761,
+"down": 2099,
+"h": 13.93,
+"t": 3,
+"graded": 0.54,
+"ferry": false,
+"a": "Rugghubelhütte",
+"b": "Spannorthütte",
+"i": 14,
+"j": 134,
+"crow": 6.3,
+"snap": 17
+},
+{
+"km": 59.0,
+"up": 4226,
+"down": 4258,
+"h": 29.98,
+"t": 4,
+"graded": 0.61,
+"ferry": false,
+"a": "Rugghubelhütte",
+"b": "Sustlihütte",
+"i": 14,
+"j": 136,
+"crow": 10.5,
+"snap": 17
+},
+{
+"km": 32.3,
+"up": 1917,
+"down": 2006,
+"h": 14.44,
+"t": 5,
+"graded": 0.69,
+"ferry": false,
+"a": "Albert-Heim-Hütte",
+"b": "Dammahütte",
+"i": 15,
+"j": 16,
+"crow": 4.0,
+"snap": 22
+},
+{
+"km": 31.3,
+"up": 1754,
+"down": 1914,
+"h": 13.58,
+"t": 5,
+"graded": 0.66,
+"ferry": false,
+"a": "Albert-Heim-Hütte",
+"b": "Bergseehütte",
+"i": 15,
+"j": 24,
+"crow": 5.6,
+"snap": 22
+},
+{
+"a": "Albert-Heim-Hütte",
+"b": "Chelenalphütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 4 seconds"
+},
+{
+"km": 15.2,
+"up": 1128,
+"down": 1087,
+"h": 7.84,
+"t": 4,
+"graded": 0.76,
+"ferry": false,
+"a": "Albert-Heim-Hütte",
+"b": "Rotondohütte",
+"i": 15,
+"j": 124,
+"crow": 7.3,
+"snap": 22
+},
+{
+"a": "Albert-Heim-Hütte",
+"b": "Salbitschijenbiwak",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 10 seconds"
+},
+{
+"km": 7.6,
+"up": 602,
+"down": 672,
+"h": 4.3,
+"t": 2,
+"graded": 0.97,
+"ferry": false,
+"a": "Dammahütte",
+"b": "Bergseehütte",
+"i": 16,
+"j": 24,
+"crow": 2.5,
+"snap": 8
+},
+{
+"a": "Dammahütte",
+"b": "Chelenalphütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 7 seconds"
+},
+{
+"km": 60.5,
+"up": 3116,
+"down": 3145,
+"h": 24.24,
+"t": 3,
+"graded": 0.69,
+"ferry": false,
+"a": "Dammahütte",
+"b": "Gelmerhütte",
+"i": 16,
+"j": 92,
+"crow": 8.9,
+"snap": 7
+},
+{
+"km": 37.9,
+"up": 1951,
+"down": 1821,
+"h": 14.88,
+"t": 4,
+"graded": 0.58,
+"ferry": false,
+"a": "Dammahütte",
+"b": "Rotondohütte",
+"i": 16,
+"j": 124,
+"crow": 11.3,
+"snap": 13
+},
+{
+"a": "Dammahütte",
+"b": "Salbitschijenbiwak",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 3 seconds"
+},
+{
+"a": "Dammahütte",
+"b": "Trifthütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 11 seconds"
+},
+{
+"km": 52.4,
+"up": 2710,
+"down": 3266,
+"h": 22.11,
+"t": 2,
+"graded": 0.44,
+"ferry": false,
+"a": "Dammahütte",
+"b": "Windegghütte",
+"i": 16,
+"j": 148,
+"crow": 10.1,
+"snap": 7
+},
+{
+"km": 20.9,
+"up": 1798,
+"down": 1496,
+"h": 11.59,
+"t": 4,
+"graded": 0.39,
+"ferry": false,
+"a": "Kröntenhütte",
+"b": "Leutschachhütte",
+"i": 17,
+"j": 104,
+"crow": 2.7,
+"snap": 13
+},
+{
+"km": 23.0,
+"up": 1943,
+"down": 1894,
+"h": 13.13,
+"t": 3,
+"graded": 0.64,
+"ferry": false,
+"a": "Kröntenhütte",
+"b": "Spannorthütte",
+"i": 17,
+"j": 134,
+"crow": 5.0,
+"snap": 13
+},
+{
+"km": 41.5,
+"up": 2530,
+"down": 2176,
+"h": 17.97,
+"t": 3,
+"graded": 0.12,
+"ferry": false,
+"a": "Kröntenhütte",
+"b": "Sustlihütte",
+"i": 17,
+"j": 136,
+"crow": 9.6,
+"snap": 13
+},
+{
+"km": 25.7,
+"up": 1177,
+"down": 1606,
+"h": 10.35,
+"t": 4,
+"graded": 0.16,
+"ferry": false,
+"a": "Kröntenhütte",
+"b": "Treschhütte",
+"i": 17,
+"j": 140,
+"crow": 10.7,
+"snap": 15
+},
+{
+"km": 22.4,
+"up": 879,
+"down": 1286,
+"h": 8.35,
+"t": 4,
+"graded": 0.96,
+"ferry": false,
+"a": "Aarbiwak",
+"b": "Bächlitalhütte",
+"i": 18,
+"j": 32,
+"crow": 10.6,
+"snap": 8
+},
+{
+"km": 0.5,
+"up": 0,
+"down": 139,
+"h": 0.34,
+"t": 4,
+"graded": 1.0,
+"ferry": false,
+"a": "Aarbiwak",
+"b": "Finsteraarhornhütte",
+"i": 18,
+"j": 89,
+"crow": 4.7,
+"snap": 4442
+},
+{
+"km": 49.2,
+"up": 2145,
+"down": 2677,
+"h": 18.66,
+"t": 4,
+"graded": 0.62,
+"ferry": false,
+"a": "Aarbiwak",
+"b": "Gaulihütte",
+"i": 18,
+"j": 91,
+"crow": 9.0,
+"snap": 10
+},
+{
+"km": 60.0,
+"up": 2840,
+"down": 3259,
+"h": 23.48,
+"t": 4,
+"graded": 0.54,
+"ferry": false,
+"a": "Aarbiwak",
+"b": "Glecksteinhütte",
+"i": 18,
+"j": 94,
+"crow": 8.8,
+"snap": 23
+},
+{
+"km": 10.2,
+"up": 407,
+"down": 749,
+"h": 4.13,
+"t": 4,
+"graded": 1.0,
+"ferry": false,
+"a": "Aarbiwak",
+"b": "Lauteraarhütte",
+"i": 18,
+"j": 103,
+"crow": 5.6,
+"snap": 8
+},
+{
+"a": "Aarbiwak",
+"b": "Oberaarjochhütte",
+"error": "HTTP 400 pass0 timeout after 14 seconds"
+},
+{
+"a": "Aarbiwak",
+"b": "Schreckhornhütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 5 seconds"
+},
+{
+"a": "Almagellerhütte",
+"b": "Britanniahütte",
+"error": "HTTP 400 pass1 timeout after 25 seconds"
+},
+{
+"a": "Almagellerhütte",
+"b": "Cresta-Biwak",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 15 seconds"
+},
+{
+"km": 52.9,
+"up": 2839,
+"down": 3306,
+"h": 22.69,
+"t": 5,
+"graded": 0.58,
+"ferry": false,
+"a": "Almagellerhütte",
+"b": "Laggin Biwak",
+"i": 19,
+"j": 102,
+"crow": 7.0,
+"snap": 8
+},
+{
+"a": "Almagellerhütte",
+"b": "Mischabeljochbiwak",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 4 seconds"
+},
+{
+"km": 11.7,
+"up": 720,
+"down": 887,
+"h": 5.64,
+"t": 5,
+"graded": 0.83,
+"ferry": false,
+"a": "Almagellerhütte",
+"b": "Weissmieshütte",
+"i": 19,
+"j": 145,
+"crow": 4.6,
+"snap": 10
+},
+{
+"a": "Arbenbiwak",
+"b": "Bivouac au Col de la Dent Blanche",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 4 seconds"
+},
+{
+"a": "Arbenbiwak",
+"b": "Cabane de la Dent Blanche",
+"error": "HTTP 400 pass0 timeout after 18 seconds"
+},
+{
+"km": 78.7,
+"up": 4675,
+"down": 5014,
+"h": 35.44,
+"t": 5,
+"graded": 0.5,
+"ferry": false,
+"a": "Arbenbiwak",
+"b": "Cabane du Mountet",
+"i": 20,
+"j": 50,
+"crow": 3.3,
+"snap": 9
+},
+{
+"km": 18.6,
+"up": 1589,
+"down": 1629,
+"h": 10.88,
+"t": 5,
+"graded": 0.42,
+"ferry": false,
+"a": "Arbenbiwak",
+"b": "Rothornhütte",
+"i": 20,
+"j": 123,
+"crow": 3.1,
+"snap": 12
+},
+{
+"km": 7.0,
+"up": 373,
+"down": 906,
+"h": 3.93,
+"t": 5,
+"graded": 0.54,
+"ferry": false,
+"a": "Arbenbiwak",
+"b": "Schönbielhütte",
+"i": 20,
+"j": 130,
+"crow": 4.3,
+"snap": 15
+},
+{
+"km": 19.6,
+"up": 1831,
+"down": 959,
+"h": 10.47,
+"t": 3,
+"graded": 0.57,
+"ferry": false,
+"a": "Balmhornhütte",
+"b": "Blüemlisalphütte",
+"i": 21,
+"j": 29,
+"crow": 9.1,
+"snap": 9
+},
+{
+"km": 10.8,
+"up": 810,
+"down": 855,
+"h": 5.76,
+"t": 3,
+"graded": 0.75,
+"ferry": false,
+"a": "Balmhornhütte",
+"b": "Doldenhornhütte",
+"i": 21,
+"j": 83,
+"crow": 4.0,
+"snap": 12
+},
+{
+"km": 17.8,
+"up": 1452,
+"down": 856,
+"h": 8.77,
+"t": 3,
+"graded": 0.54,
+"ferry": false,
+"a": "Balmhornhütte",
+"b": "Fründenhütte",
+"i": 21,
+"j": 90,
+"crow": 5.4,
+"snap": 12
+},
+{
+"a": "Balmhornhütte",
+"b": "Lohnerhütte",
+"error": "HTTP 400 pass0 timeout after 24 seconds"
+},
+{
+"km": 17.3,
+"up": 1439,
+"down": 893,
+"h": 8.75,
+"t": 3,
+"graded": 0.6,
+"ferry": false,
+"a": "Balmhornhütte",
+"b": "Lämmerenhütte",
+"i": 21,
+"j": 106,
+"crow": 10.5,
+"snap": 9
+},
+{
+"a": "Balmhornhütte",
+"b": "Mutthornhütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 5 seconds"
+},
+{
+"a": "Baltschiederklause",
+"b": "Hollandiahütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 2 seconds"
+},
+{
+"a": "Baltschiederklause",
+"b": "Mutthornhütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 13 seconds"
+},
+{
+"km": 40.0,
+"up": 2683,
+"down": 2833,
+"h": 19.6,
+"t": 3,
+"graded": 0.71,
+"ferry": false,
+"a": "Baltschiederklause",
+"b": "Oberaletschhütte",
+"i": 22,
+"j": 116,
+"crow": 7.3,
+"snap": 11
+},
+{
+"a": "Baltschiederklause",
+"b": "Stockhornbiwak",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 2 seconds"
+},
+{
+"a": "Berglihütte",
+"b": "Finsteraarhornhütte",
+"error": "HTTP 400 no track found at pass=0"
+},
+{
+"a": "Berglihütte",
+"b": "Glecksteinhütte",
+"error": "HTTP 400 no track found at pass=0"
+},
+{
+"a": "Berglihütte",
+"b": "Guggihütte",
+"error": "HTTP 400 no track found at pass=0"
+},
+{
+"a": "Berglihütte",
+"b": "Konkordiahütte",
+"error": "HTTP 400 target island detected for section 0"
+},
+{
+"a": "Berglihütte",
+"b": "Rottalhütte",
+"error": "HTTP 400 no track found at pass=0"
+},
+{
+"a": "Berglihütte",
+"b": "Schreckhornhütte",
+"error": "HTTP 400 no track found at pass=0"
+},
+{
+"a": "Berglihütte",
+"b": "Silberhornhütte",
+"error": "HTTP 400 no track found at pass=0"
+},
+{
+"a": "Bergseehütte",
+"b": "Chelenalphütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 8 seconds"
+},
+{
+"a": "Bergseehütte",
+"b": "Salbitschijenbiwak",
+"error": "HTTP 400 pass1 timeout after 14 seconds"
+},
+{
+"a": "Bivouac au Col de la Dent Blanche",
+"b": "Cabane de Bertol",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bivouac au Col de la Dent Blanche",
+"b": "Cabane de Moiry",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bivouac au Col de la Dent Blanche",
+"b": "Cabane de la Dent Blanche",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bivouac au Col de la Dent Blanche",
+"b": "Cabane du Mountet",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bivouac au Col de la Dent Blanche",
+"b": "Schönbielhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bivouac de l'Aiguillette à la Singla",
+"b": "Cabane de Bertol",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bivouac de l'Aiguillette à la Singla",
+"b": "Cabane de Chanrion",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bivouac de l'Aiguillette à la Singla",
+"b": "Cabane des Dix",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bivouac de l'Aiguillette à la Singla",
+"b": "Cabane des Vignettes",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bivouac de l'Aiguillette à la Singla",
+"b": "Refuge des Bouquetins",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bivouac du Dolent-La Maye",
+"b": "Cabane d'Orny",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bivouac du Dolent-La Maye",
+"b": "Cabane de Saleinaz",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bivouac du Dolent-La Maye",
+"b": "Cabane de l'A Neuve",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bivouac du Dolent-La Maye",
+"b": "Cabane du Trient",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Blüemlisalphütte",
+"b": "Doldenhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Blüemlisalphütte",
+"b": "Fründenhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"km": 7.1,
+"up": 598,
+"down": 988,
+"h": 4.85,
+"t": 3,
+"graded": 1.0,
+"ferry": false,
+"a": "Blüemlisalphütte",
+"b": "Gspaltenhornhütte",
+"i": 29,
+"j": 96,
+"crow": 3.0,
+"snap": 9
+},
+{
+"a": "Blüemlisalphütte",
+"b": "Mutthornhütte",
+"error": "HTTP 400 pass0 timeout after 16 seconds"
+},
+{
+"a": "Bordierhütte",
+"b": "Domhütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 9 seconds"
+},
+{
+"a": "Bordierhütte",
+"b": "Mischabeljochbiwak",
+"error": "HTTP 400 pass0 timeout after 26 seconds"
+},
+{
+"a": "Bordierhütte",
+"b": "Topalihütte",
+"error": "HTTP 400 pass0 timeout after 23 seconds"
+},
+{
+"km": 27.6,
+"up": 1922,
+"down": 2104,
+"h": 14.06,
+"t": 3,
+"graded": 0.43,
+"ferry": false,
+"a": "Bordierhütte",
+"b": "Täschhütte",
+"i": 30,
+"j": 143,
+"crow": 10.5,
+"snap": 9
+},
+{
+"km": 33.4,
+"up": 2337,
+"down": 2496,
+"h": 16.95,
+"t": 3,
+"graded": 0.32,
+"ferry": false,
+"a": "Bordierhütte",
+"b": "Weissmieshütte",
+"i": 30,
+"j": 145,
+"crow": 9.9,
+"snap": 10
+},
+{
+"a": "Britanniahütte",
+"b": "Cresta-Biwak",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 5 seconds"
+},
+{
+"a": "Britanniahütte",
+"b": "Mischabeljochbiwak",
+"error": "HTTP 400 pass0 timeout after 20 seconds"
+},
+{
+"km": 54.9,
+"up": 2364,
+"down": 2688,
+"h": 20.34,
+"t": 4,
+"graded": 0.14,
+"ferry": false,
+"a": "Britanniahütte",
+"b": "Täschhütte",
+"i": 31,
+"j": 143,
+"crow": 8.2,
+"snap": 9
+},
+{
+"a": "Britanniahütte",
+"b": "Weissmieshütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bächlitalhütte",
+"b": "Gaulihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bächlitalhütte",
+"b": "Gelmerhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bächlitalhütte",
+"b": "Lauteraarhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Bächlitalhütte",
+"b": "Oberaarjochhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane Arpitettaz",
+"b": "Cabane de Moiry",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"km": 4.9,
+"up": 785,
+"down": 274,
+"h": 3.78,
+"t": 3,
+"graded": 1.0,
+"ferry": false,
+"a": "Cabane Arpitettaz",
+"b": "Cabane de Tracuit",
+"i": 33,
+"j": 41,
+"crow": 3.3,
+"snap": 518
+},
+{
+"km": 10.9,
+"up": 1053,
+"down": 909,
+"h": 6.69,
+"t": 3,
+"graded": 0.95,
+"ferry": false,
+"a": "Cabane Arpitettaz",
+"b": "Cabane du Mountet",
+"i": 33,
+"j": 50,
+"crow": 5.0,
+"snap": 518
+},
+{
+"km": 69.5,
+"up": 4836,
+"down": 4393,
+"h": 33.59,
+"t": 3,
+"graded": 0.62,
+"ferry": false,
+"a": "Cabane Arpitettaz",
+"b": "Rothornhütte",
+"i": 33,
+"j": 123,
+"crow": 6.0,
+"snap": 518
+},
+{
+"a": "Cabane Arpitettaz",
+"b": "Schalijochbiwak",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 3 seconds"
+},
+{
+"km": 24.7,
+"up": 1652,
+"down": 1875,
+"h": 12.35,
+"t": 3,
+"graded": 0.66,
+"ferry": false,
+"a": "Cabane Arpitettaz",
+"b": "Turtmannhütte",
+"i": 33,
+"j": 142,
+"crow": 6.8,
+"snap": 518
+},
+{
+"a": "Cabane Arpitettaz",
+"b": "Weisshornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane d'Orny",
+"b": "Cabane de Saleinaz",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane d'Orny",
+"b": "Cabane de l'A Neuve",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane d'Orny",
+"b": "Cabane du Trient",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Bertol",
+"b": "Cabane de la Dent Blanche",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Bertol",
+"b": "Cabane des Dix",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Bertol",
+"b": "Cabane des Vignettes",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Bertol",
+"b": "Refuge des Bouquetins",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Bertol",
+"b": "Schönbielhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Chanrion",
+"b": "Cabane de Valsorey",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Chanrion",
+"b": "Cabane des Dix",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Chanrion",
+"b": "Cabane des Vignettes",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Chanrion",
+"b": "Cabane du Vélan",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Moiry",
+"b": "Cabane de Tracuit",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Moiry",
+"b": "Cabane de la Dent Blanche",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Moiry",
+"b": "Cabane du Mountet",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Saleinaz",
+"b": "Cabane de l'A Neuve",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Saleinaz",
+"b": "Cabane du Trient",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Susanfe",
+"b": "Refuge de Chalin",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Tracuit",
+"b": "Schalijochbiwak",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Tracuit",
+"b": "Topalihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Tracuit",
+"b": "Turtmannhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Tracuit",
+"b": "Weisshornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de Valsorey",
+"b": "Cabane du Vélan",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de l'A Neuve",
+"b": "Cabane du Trient",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de la Dent Blanche",
+"b": "Cabane du Mountet",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de la Dent Blanche",
+"b": "Refuge des Bouquetins",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane de la Dent Blanche",
+"b": "Schönbielhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"km": 21.5,
+"up": 1246,
+"down": 1730,
+"h": 10.3,
+"t": 2,
+"graded": 0.27,
+"ferry": false,
+"a": "Cabane des Diablerets",
+"b": "Geltenhütte",
+"i": 45,
+"j": 93,
+"crow": 10.1,
+"snap": 11
+},
+{
+"a": "Cabane des Dix",
+"b": "Cabane des Vignettes",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 2 seconds"
+},
+{
+"a": "Cabane des Dix",
+"b": "Refuge des Bouquetins",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 16 seconds"
+},
+{
+"a": "Cabane des Vignettes",
+"b": "Refuge des Bouquetins",
+"error": "HTTP 400 pass0 timeout after 17 seconds"
+},
+{
+"a": "Cabane des Violettes",
+"b": "Geltenhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane des Violettes",
+"b": "Lämmerenhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane des Violettes",
+"b": "Wildhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane des Violettes",
+"b": "Wildstrubelhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane du Mountet",
+"b": "Rothornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane du Mountet",
+"b": "Schalijochbiwak",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cabane du Mountet",
+"b": "Schönbielhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Calandahütte",
+"b": "Ringelspitzhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Camona da Cavardiras",
+"b": "Camona da Punteglias",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Camona da Cavardiras",
+"b": "Etzlihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Camona da Cavardiras",
+"b": "Hüfihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Camona da Maighels",
+"b": "Capanna Cadlimo",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"km": 18.1,
+"up": 1208,
+"down": 1469,
+"h": 9.23,
+"t": 4,
+"graded": 0.6,
+"ferry": false,
+"a": "Camona da Maighels",
+"b": "Etzlihütte",
+"i": 55,
+"j": 87,
+"crow": 10.6,
+"snap": 13
+},
+{
+"km": 13.5,
+"up": 514,
+"down": 1352,
+"h": 6.1,
+"t": 4,
+"graded": 0.9,
+"ferry": false,
+"a": "Camona da Maighels",
+"b": "Treschhütte",
+"i": 55,
+"j": 140,
+"crow": 10.8,
+"snap": 15
+},
+{
+"km": 37.8,
+"up": 3150,
+"down": 3009,
+"h": 21.25,
+"t": 3,
+"graded": 0.72,
+"ferry": false,
+"a": "Camona da Punteglias",
+"b": "Claridenhütte",
+"i": 56,
+"j": 80,
+"crow": 9.3,
+"snap": 9
+},
+{
+"a": "Camona da Punteglias",
+"b": "Hüfihütte",
+"error": "HTTP 400 operation killed by thread-priority-watchdog after 29 seconds"
+},
+{
+"a": "Camona da Punteglias",
+"b": "Muttseehütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Adula",
+"b": "Capanna Motterascio",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Adula",
+"b": "Länta-Hütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Adula",
+"b": "Zapporthütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Basodino (Robiei)",
+"b": "Capanna Corno Gries",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Basodino (Robiei)",
+"b": "Capanna Cristallina",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Basodino (Robiei)",
+"b": "Rotondohütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Corno Gries",
+"b": "Capanna Cristallina",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Corno Gries",
+"b": "Rotondohütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Cristallina",
+"b": "Rotondohütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Motterascio",
+"b": "Länta-Hütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Motterascio",
+"b": "Medelserhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Motterascio",
+"b": "Terrihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Motterascio",
+"b": "Zapporthütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Sasc Furä",
+"b": "Capanna da l'Albigna",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Sasc Furä",
+"b": "Capanna del Forno",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna Sasc Furä",
+"b": "Capanna di Sciora",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna da l'Albigna",
+"b": "Capanna del Forno",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna da l'Albigna",
+"b": "Capanna di Sciora",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna del Forno",
+"b": "Capanna di Sciora",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Capanna del Forno",
+"b": "Chamanna Coaz",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chamanna Coaz",
+"b": "Chamanna da Boval",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chamanna Coaz",
+"b": "Chamanna da Tschierva",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chamanna Jenatsch",
+"b": "Chamonas d'Ela",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chamanna d'Es-cha",
+"b": "Kesch-Hütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chamanna da Boval",
+"b": "Chamanna da Tschierva",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chamanna dal Linard",
+"b": "Chamonna Tuoi",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chamanna dal Linard",
+"b": "Seetalhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chamanna dal Linard",
+"b": "Silvrettahütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chamonas d'Ela",
+"b": "Ramozhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chamonna Tuoi",
+"b": "Seetalhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chamonna Tuoi",
+"b": "Silvrettahütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chelenalphütte",
+"b": "Gelmerhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chelenalphütte",
+"b": "Salbitschijenbiwak",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chelenalphütte",
+"b": "Tierberglihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chelenalphütte",
+"b": "Trifthütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Chelenalphütte",
+"b": "Windegghütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Claridenhütte",
+"b": "Muttseehütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Cresta-Biwak",
+"b": "Weissmieshütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Doldenhornhütte",
+"b": "Fründenhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Doldenhornhütte",
+"b": "Gspaltenhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Doldenhornhütte",
+"b": "Lohnerhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Doldenhornhütte",
+"b": "Mutthornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Domhütte",
+"b": "Mischabeljochbiwak",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Domhütte",
+"b": "Topalihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Domhütte",
+"b": "Täschhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Domhütte",
+"b": "Weisshornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Dossenhütte",
+"b": "Gaulihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Dossenhütte",
+"b": "Glecksteinhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Dossenhütte",
+"b": "Lauteraarhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Dossenhütte",
+"b": "Rosenlauibiwak",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Dossenhütte",
+"b": "Schreckhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Etzlihütte",
+"b": "Hüfihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Etzlihütte",
+"b": "Leutschachhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Etzlihütte",
+"b": "Treschhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Fergenhütte",
+"b": "Seetalhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Fergenhütte",
+"b": "Silvrettahütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Finsteraarhornhütte",
+"b": "Konkordiahütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Finsteraarhornhütte",
+"b": "Oberaarjochhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Finsteraarhornhütte",
+"b": "Schreckhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Fründenhütte",
+"b": "Gspaltenhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Fründenhütte",
+"b": "Lohnerhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Fründenhütte",
+"b": "Mutthornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Gaulihütte",
+"b": "Lauteraarhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Gaulihütte",
+"b": "Rosenlauibiwak",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Gelmerhütte",
+"b": "Trifthütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Gelmerhütte",
+"b": "Windegghütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Geltenhütte",
+"b": "Wildhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Geltenhütte",
+"b": "Wildstrubelhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Glecksteinhütte",
+"b": "Rosenlauibiwak",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Glecksteinhütte",
+"b": "Schreckhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Grassenbiwak",
+"b": "Spannorthütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Grassenbiwak",
+"b": "Sustlihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Grassenbiwak",
+"b": "Tierberglihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Gspaltenhornhütte",
+"b": "Mutthornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Gspaltenhornhütte",
+"b": "Silberhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Guggihütte",
+"b": "Hollandiahütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Guggihütte",
+"b": "Konkordiahütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Guggihütte",
+"b": "Rottalhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Guggihütte",
+"b": "Schreckhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Guggihütte",
+"b": "Silberhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Hollandiahütte",
+"b": "Konkordiahütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Hollandiahütte",
+"b": "Oberaletschhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Hollandiahütte",
+"b": "Rottalhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Hollandiahütte",
+"b": "Silberhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Hollandiahütte",
+"b": "Stockhornbiwak",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Konkordiahütte",
+"b": "Oberaarjochhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Konkordiahütte",
+"b": "Oberaletschhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Konkordiahütte",
+"b": "Rottalhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Laggin Biwak",
+"b": "Monte-Leone-Hütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Laggin Biwak",
+"b": "Weissmieshütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Lauteraarhütte",
+"b": "Oberaarjochhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Lauteraarhütte",
+"b": "Rosenlauibiwak",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Lauteraarhütte",
+"b": "Schreckhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Leutschachhütte",
+"b": "Spannorthütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Leutschachhütte",
+"b": "Sustlihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Leutschachhütte",
+"b": "Treschhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Lohnerhütte",
+"b": "Lämmerenhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Lämmerenhütte",
+"b": "Wildstrubelhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Länta-Hütte",
+"b": "Terrihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Länta-Hütte",
+"b": "Zapporthütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Martinsmadhütte",
+"b": "Sardonahütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Medelserhütte",
+"b": "Terrihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Mischabeljochbiwak",
+"b": "Täschhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Mischabeljochbiwak",
+"b": "Weisshornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Mischabeljochbiwak",
+"b": "Weissmieshütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Monte-Rosa-Hütte",
+"b": "Täschhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Oberaarjochhütte",
+"b": "Schreckhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Oberaletschhütte",
+"b": "Rottalhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Oberaletschhütte",
+"b": "Stockhornbiwak",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Refuge des Bouquetins",
+"b": "Schönbielhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Ringelspitzhütte",
+"b": "Sardonahütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Rosenlauibiwak",
+"b": "Schreckhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Rothornhütte",
+"b": "Schalijochbiwak",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Rothornhütte",
+"b": "Schönbielhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Rothornhütte",
+"b": "Täschhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Rothornhütte",
+"b": "Weisshornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Rottalhütte",
+"b": "Silberhornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Schalijochbiwak",
+"b": "Turtmannhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Schalijochbiwak",
+"b": "Weisshornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Seetalhütte",
+"b": "Silvrettahütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Spannorthütte",
+"b": "Sustlihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Sustlihütte",
+"b": "Tierberglihütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Tierberglihütte",
+"b": "Trifthütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Tierberglihütte",
+"b": "Windegghütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Topalihütte",
+"b": "Turtmannhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Topalihütte",
+"b": "Weisshornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Trifthütte",
+"b": "Windegghütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Turtmannhütte",
+"b": "Weisshornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Täschhütte",
+"b": "Weisshornhütte",
+"error": "HTTP 403 Please, retry later!"
+},
+{
+"a": "Wildhornhütte",
+"b": "Wildstrubelhütte",
+"error": "HTTP 403 Please, retry later!"
+}
+]
