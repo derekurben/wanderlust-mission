@@ -538,7 +538,23 @@ body.panel-open .livechip { right: calc(var(--panel-w) + 16px); }
 .livechip b { font-stretch: 76%; font-weight: 800; font-size: 19px; line-height: 1.1; }
 .livechip span { font-size: 14px; line-height: 1.35; }
 .livechip small { font-size: 12px; line-height: 1.35; color: var(--granite); }
-.livechip-btns { display: flex; gap: 8px; }
+.livechip-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+/* winter on the Live view: avalanche danger and snow depth at the huts */
+.live-winter { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+.live-winter a { color: inherit; }
+.ava-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; }
+.ava-key li { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.ava-key li::before { content: ""; width: 14px; height: 14px; border-radius: 2px; background: var(--c); border: 1px solid rgba(27, 36, 44, .35); }
+.snowchip { display: none; pointer-events: none; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 11.5px; font-weight: 700; line-height: 1; padding: 3px 5px; border-radius: 3px; box-shadow: 0 1px 2px rgba(27, 36, 44, .35); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.snowchip small { margin-left: 4px; font-size: 11px; color: #1F5FB4; }
+.snowchip.is-bare { font-weight: 400; color: var(--granite); }
+.snow-on.snow-near .snowchip { display: block; }
+.ava-pop .maplibregl-popup-content { font-family: var(--ui); padding: 14px 16px; border-radius: 4px; }
+.ava-pop h3 { margin: 6px 0 8px; font-size: 17px; font-stretch: 88%; }
+.ava-pop p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.4; }
+.ava-pop .ava-lv { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.ava-pop .ava-lv i { width: 18px; height: 18px; border-radius: 2px; border: 1px solid rgba(27, 36, 44, .35); }
+.ava-pop .ava-foot { color: var(--granite); font-size: 12.5px; margin-top: 8px; }
 .livechip .btn { padding: 7px 11px; font-size: 13px; }
 .livechip .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 body.replaying .livechip, body.story-open .livechip { display: none; }

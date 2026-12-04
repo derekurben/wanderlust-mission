@@ -56,7 +56,12 @@
 
 <div class="livechip" id="livechip" hidden>
   <p><b id="live-title">Live conditions</b><span id="live-text"></span><small id="live-src"></small></p>
-  <div class="livechip-btns"><button type="button" class="btn is-quiet" id="live-sat" aria-pressed="false">Satellite</button><button type="button" class="btn is-quiet" id="live-close">Turn off</button></div>
+  <div class="live-winter" id="live-winter" hidden>
+    <ol class="ava-key" id="live-ava-key" aria-label="Avalanche danger levels"><li style="--c:#CCFF66">1 Low</li><li style="--c:#FFFF00">2 Moderate</li><li style="--c:#FF9900">3 Considerable</li><li style="--c:#FF0000">4 High</li><li style="--c:#8C0019">5 Very high</li></ol>
+    <small id="live-ava-text"></small>
+    <small>Avalanche bulletin: <a href="https://www.slf.ch" target="_blank" rel="noopener">WSL Institute for Snow and Avalanche Research SLF</a>. Snow depths are the forecast model’s, not measured.</small>
+  </div>
+  <div class="livechip-btns"><button type="button" class="btn is-quiet" id="live-sat" aria-pressed="false">Satellite</button><button type="button" class="btn is-quiet" id="live-ava" aria-pressed="true">Avalanche and snow</button><button type="button" class="btn is-quiet" id="live-close">Turn off</button></div>
 </div>
 
 <button type="button" class="replay-btn" id="replay">
@@ -135,6 +140,7 @@
 <script src="js/sky.js"></script>
 <script src="js/app.js"></script>
 <script src="js/pages.js"></script>
+<script src="js/winter.js"></script>
 <script src="js/live.js"></script>
 <script src="js/search.js"></script>
 </body>

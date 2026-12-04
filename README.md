@@ -84,3 +84,9 @@ Snow line and fog top are estimated from the model points (see `level()` and `is
 
 The Rankings page has a second table below the ratings, "Effort to reach" (`#effort` scrolls to it), worked out in `site/js/pages.js` from the watch data and the baked weather.
 One row per SAC hut reached with the watch running; six measures (time, climb, pace, heart rate, hut height, weather at arrival) each scaled 0 to 10 across the table and averaged into a score out of 100.
+
+## Winter on the Live view
+
+From November to May, Live also shows the SLF avalanche bulletin as coloured regions and the snow depth at every hut (`site/js/winter.js`, called from `live.js`).
+The bulletin is read in the browser from `aws.slf.ch/api/bulletin/caaml/en/geojson`; the SLF asks for a visible credit with a link to slf.ch, which is in the Live box and the map credits.
+Snow depths are the MeteoSwiss model's value at each hut through Open-Meteo. The SLF's measured station data (`measurement-api.slf.ch`) cannot be read from a browser.

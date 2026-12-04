@@ -243,6 +243,7 @@
     $('livechip').hidden = !vis;
     if (vis) light(); else if (!paused) window.WMSky.reset(map);
     if (vis && !sat && fields && !raf) raf = requestAnimationFrame(loop);
+    if (window.WMWinter) window.WMWinter.sync(vis && !sat); // avalanche danger and hut snow depths, in winter
   }
   // the real sun, and the sky colour for the present cloud
   function light() {
