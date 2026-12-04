@@ -15,7 +15,7 @@ permissions:
 jobs:
   links:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,9 +23,10 @@ jobs:
           python-version: '3.12'
       - name: Route
         run: python -u tools/make_links.py
+        continue-on-error: true
       - name: Save the result to this branch
         run: |
           git config user.name "hut-links"
           git config user.email "hut-links@users.noreply.github.com"
-          git add source/hut_links.json site/js/links.js
+          git add source/hut_links.json source/hut_links_cache.json site/js/links.js
           git diff --cached --quiet && echo "Nothing new to save." || (git commit -q -m "Hut-to-hut links: routes between neighbouring huts" && git push -q)

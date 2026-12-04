@@ -10,7 +10,8 @@ Writes source/hut_links.json (every route tried, without geometry) and site/js/l
 import json, math, os, re, sys, time, urllib.request, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NEAR_KM, NEAR_N = 13.0, 5        # candidates: the 5 nearest huts within 13 km as the crow flies
+NEAR_KM, NEAR_N = 11.0, 4        # candidates: the 4 nearest huts within 11 km as the crow flies
+PAUSE = 4.0                      # seconds between requests: the router is a free public service
 DAY_H, PER_HUT = 8.0, 2          # keep routes up to 8 h walking; each hut keeps its 2 quickest
 PROFILES = ['hiking-mountain', 'hiking-beta', 'trekking']
 BASE = 'https://brouter.de/brouter'
@@ -26,18 +27,18 @@ def fetch(a, b, profile):
     url = '%s?lonlats=%.5f,%.5f|%.5f,%.5f&profile=%s&alternativeidx=0&format=geojson' % (BASE, a[0], a[1], b[0], b[1], profile)
     req = urllib.request.Request(url, headers={'User-Agent': 'wanderlustmission.com hut links (one-off build job)'})
     last = 'no answer'
-    for attempt in range(3):
+    for attempt in range(5):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=90) as r:
                 return json.loads(r.read().decode('utf-8'))
         except urllib.error.HTTPError as e:
-            body = e.read().decode('utf-8', 'replace')[:200]
-            last = 'HTTP %s %s' % (e.code, body.strip())
-            if e.code < 500 and e.code != 429: return {'error': last}  # the router said no: asking again will not help
-            time.sleep(3 * (attempt + 1))
+            last = 'HTTP %s %s' % (e.code, e.read().decode('utf-8', 'replace')[:200].strip())
+            if e.code in (403, 429) or 'watchdog' in last: time.sleep(40 + 20 * attempt); continue   # busy: wait and ask again
+            if 'timeout' in last and attempt < 1: time.sleep(15); continue
+            return {'error': last}  # the router said no: asking again will not help
         except Exception as e:
             last = '%s: %s' % (type(e).__name__, e)
-            time.sleep(3 * (attempt + 1))
+            time.sleep(10)
     return {'error': last}
 
 def simplify(pts, tol_m):  # Douglas-Peucker on lon/lat, tolerance in metres
@@ -107,9 +108,16 @@ def main():
     pairs = sorted(pairs)
     if only: pairs = pairs[:only]
     print(len(huts), 'huts,', len(pairs), 'pairs to route')
-    profile, routes, fails = None, [], 0
+    cpath = os.path.join(ROOT, 'source', 'hut_links_cache.json')
+    cache = json.load(open(cpath, encoding='utf-8')) if os.path.exists(cpath) else {}
+    profile, routes, fails = cache.get('_profile'), [], 0
     for n, (i, j) in enumerate(pairs):
         a, b = huts[i], huts[j]
+        key = a['n'] + ' | ' + b['n']
+        if key in cache:
+            m = dict(cache[key]); m.update(i=i, j=j)
+            if 'line' not in m: fails += 1
+            routes.append(m); continue
         gj = None
         for p in ([profile] if profile else PROFILES):
             gj = fetch(a['at'], b['at'], p)
@@ -118,15 +126,19 @@ def main():
                 break
             if n < 3: print('probe', p, '->', str(gj)[:200])
         if not gj or 'features' not in gj:
-            fails += 1; routes.append({'a': a['n'], 'b': b['n'], 'error': str((gj or {}).get('error'))[:120]})
-            if fails >= 6 and fails == n + 1: sys.exit('The router refused the first six pairs; stopping.')
-            continue
+            err = str((gj or {}).get('error'))[:120]
+            fails += 1; routes.append({'a': a['n'], 'b': b['n'], 'error': err})
+            if not re.search(r'403|429|watchdog|URLError|no answer', err): cache[key] = routes[-1]   # a real no is remembered; a busy server is asked again next run
+            print(n, a['n'], '->', b['n'], 'no:', err[:70])
+            time.sleep(PAUSE); continue
         m = measure(gj); m.update(a=a['n'], b=b['n'], i=i, j=j, crow=round(hav(a['at'], b['at']), 1))
         # how far the router had to snap from each hut to the nearest path
         m['snap'] = int(round(1000 * max(hav(a['at'], m['line'][0]), hav(b['at'], m['line'][-1]))))
-        routes.append(m)
+        routes.append(m); cache[key] = {k: v for k, v in m.items() if k not in ('i', 'j')}; cache[key]['line'] = simplify(m['line'], 4); cache['_profile'] = profile
+        if n % 15 == 0: json.dump(cache, open(cpath, 'w', encoding='utf-8'), ensure_ascii=False)
         if n % 10 == 0: print(n, a['n'], '->', b['n'], m['km'], 'km', m['h'], 'h T', m['t'])
-        time.sleep(0.6)
+        time.sleep(PAUSE)
+    json.dump(cache, open(cpath, 'w', encoding='utf-8'), ensure_ascii=False)
     ok = [r for r in routes if 'line' in r and r['h'] <= DAY_H and not r['ferry'] and r['snap'] <= 400]
     keep = set()
     for i in range(len(huts)):
