@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Route
-        run: python tools/make_links.py
+        run: python -u tools/make_links.py
       - name: Save the result to this branch
         run: |
           git config user.name "hut-links"

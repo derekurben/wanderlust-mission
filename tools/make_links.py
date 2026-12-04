@@ -25,17 +25,20 @@ def hav(a, b):
 def fetch(a, b, profile):
     url = '%s?lonlats=%.5f,%.5f|%.5f,%.5f&profile=%s&alternativeidx=0&format=geojson' % (BASE, a[0], a[1], b[0], b[1], profile)
     req = urllib.request.Request(url, headers={'User-Agent': 'wanderlustmission.com hut links (one-off build job)'})
+    last = 'no answer'
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.loads(r.read().decode('utf-8'))
         except urllib.error.HTTPError as e:
             body = e.read().decode('utf-8', 'replace')[:200]
-            if e.code in (400, 404, 500) and 'not' in body: return {'error': body.strip()}
-            time.sleep(4 * (attempt + 1))
+            last = 'HTTP %s %s' % (e.code, body.strip())
+            if e.code < 500 and e.code != 429: return {'error': last}  # the router said no: asking again will not help
+            time.sleep(3 * (attempt + 1))
         except Exception as e:
-            time.sleep(4 * (attempt + 1))
-    return {'error': 'no answer'}
+            last = '%s: %s' % (type(e).__name__, e)
+            time.sleep(3 * (attempt + 1))
+    return {'error': last}
 
 def simplify(pts, tol_m):  # Douglas-Peucker on lon/lat, tolerance in metres
     if len(pts) < 3: return pts
@@ -113,14 +116,16 @@ def main():
             if 'features' in gj:
                 if not profile: profile = p; print('profile:', p, '| properties:', sorted(gj['features'][0]['properties'].keys()))
                 break
-            if n == 0: print('probe', p, '->', str(gj)[:160])
+            if n < 3: print('probe', p, '->', str(gj)[:200])
         if not gj or 'features' not in gj:
-            fails += 1; routes.append({'a': a['n'], 'b': b['n'], 'error': str((gj or {}).get('error'))[:120]}); continue
+            fails += 1; routes.append({'a': a['n'], 'b': b['n'], 'error': str((gj or {}).get('error'))[:120]})
+            if fails >= 6 and fails == n + 1: sys.exit('The router refused the first six pairs; stopping.')
+            continue
         m = measure(gj); m.update(a=a['n'], b=b['n'], i=i, j=j, crow=round(hav(a['at'], b['at']), 1))
         # how far the router had to snap from each hut to the nearest path
         m['snap'] = int(round(1000 * max(hav(a['at'], m['line'][0]), hav(b['at'], m['line'][-1]))))
         routes.append(m)
-        if n % 25 == 0: print(n, a['n'], '->', b['n'], m['km'], 'km', m['h'], 'h T', m['t'])
+        if n % 10 == 0: print(n, a['n'], '->', b['n'], m['km'], 'km', m['h'], 'h T', m['t'])
         time.sleep(0.6)
     ok = [r for r in routes if 'line' in r and r['h'] <= DAY_H and not r['ferry'] and r['snap'] <= 400]
     keep = set()
