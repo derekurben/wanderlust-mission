@@ -1,0 +1,31 @@
+name: Build hut-to-hut links
+
+# Works out the walking routes between neighbouring huts for the main map (tools/make_links.py) and saves
+# them to this branch. Uses a public trail router, so it needs no key. Runs on a push to the hut-links
+# branch that touches the script, or by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: [hut-links]
+    paths: ['tools/make_links.py', '.github/workflows/hut-links.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Route
+        run: python tools/make_links.py
+      - name: Save the result to this branch
+        run: |
+          git config user.name "hut-links"
+          git config user.email "hut-links@users.noreply.github.com"
+          git add source/hut_links.json site/js/links.js
+          git diff --cached --quiet && echo "Nothing new to save." || (git commit -q -m "Hut-to-hut links: routes between neighbouring huts" && git push -q)
