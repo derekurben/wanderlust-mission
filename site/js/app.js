@@ -448,14 +448,15 @@
         }).join('') + '</ul>' +
         l.huts.map(function (h) {
           var m = null; HUTS.forEach(function (x) { if (x.log === l.id && hav(x.at, h.at) < 250) m = x; });
-          return m ? '<div class="hut-more">' + (l.huts.length > 1 ? '<h3>' + esc(m.n) + '</h3>' : '') + '<p class="note">' + esc(m.p) + ', ' + (CANTONS[m.c] || m.c) + '</p>' + hutFacts(m, hutScores(m, h)) + '</div>' : '';
+          return m ? '<div class="hut-more">' + (l.huts.length === 1 ? '<div class="model-slot" data-log="' + l.id + '"></div>' : '') + (l.huts.length > 1 ? '<h3>' + esc(m.n) + '</h3>' : '') + '<p class="note">' + esc(m.p) + ', ' + (CANTONS[m.c] || m.c) + '</p>' + hutFacts(m, hutScores(m, h)) + '</div>' : '';
         }).join('') +
         '<p class="note" style="margin-top:12px">' + (sac ? sac + ' of the 153 counted here.' : 'This one does not count toward the 153.') + '</p></section>' : '') +
       (l.weather.length ? '<section class="block"><p class="note">Weather is ERA5 reanalysis from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, adjusted to the hut’s height. It is a model of the day, not a reading from a station at the hut. On the map, the sun stands where it really stood for that date, place and time. Cloud, rain, snow and wind are drawn from the same hourly record' + (l.window ? ', timed by my watch recording.' : ', at times estimated from the length of the walk.') +
         (l.eleSrc === 'dem' ? ' This route was saved without heights, so the elevations come from the terrain model.' : '') + '</p></section>' : '') +
       nextPrev(l) + '</div>';
     openPanel(html, true);
-    if (window.WMPages && WMPages.fillEffort) WMPages.fillEffort(); // pages.js fills the slot itself if it loads after this
+    if (window.WMPages && WMPages.fillEffort) WMPages.fillEffort();
+    if (window.WMModels) WMModels.fill(); // pages.js fills the slot itself if it loads after this
     var hi = $('panel-body').querySelector('.hero img');
     if (hi) hi.addEventListener('error', function () { this.parentNode.style.display = 'none'; });
     var act = document.querySelector('.rail-item[data-id="' + id + '"]');

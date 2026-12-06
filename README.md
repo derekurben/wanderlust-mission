@@ -90,3 +90,9 @@ One row per SAC hut reached with the watch running; six measures (time, climb, p
 From November to May, Live also shows the SLF avalanche bulletin as coloured regions and the snow depth at every hut (`site/js/winter.js`, called from `live.js`).
 The bulletin is read in the browser from `aws.slf.ch/api/bulletin/caaml/en/geojson`; the SLF asks for a visible credit with a link to slf.ch, which is in the Live box and the map credits.
 Snow depths are the MeteoSwiss model's value at each hut through Open-Meteo. The SLF's measured station data (`measurement-api.slf.ch`) cannot be read from a browser.
+
+## Hut models (test)
+
+`site/js/models.js` holds small hand-built 3D models of three huts (Leglerhütte, Kröntenhütte, Salbithütte), made from Derek's own photos.
+Each is a list of boxes and gabled blocks in metres, drawn on a canvas with no 3D library. On the map a model appears above its hut from zoom 12.2, turned to match the camera; in a logbook's hut section it turns slowly and can be dragged.
+Sizes and orientation are by eye. To add a hut, add an entry to `MODELS` keyed by the logbook id.
